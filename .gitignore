@@ -11,3 +11,10 @@ dist/
 static/widget.min.js
 
 .playwright-mcp/
+
+# Private installation notes and database backups
+.private/
+WHITELABEL.private.md
+backups/
+*.dump
+.DS_Store
