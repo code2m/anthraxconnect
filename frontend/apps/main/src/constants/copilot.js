@@ -1,1 +1,1 @@
-export const COPILOT_NAME = 'Juno'
+export const COPILOT_NAME = 'T-Rax'

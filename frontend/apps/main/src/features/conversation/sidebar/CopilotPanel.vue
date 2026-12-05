@@ -54,8 +54,8 @@
         v-else-if="messages.length === 0"
         class="h-full flex flex-col items-center justify-center gap-4 text-center px-4"
       >
-        <div class="juno-avatar h-12 w-12 rounded-full flex items-center justify-center">
-          <JunoIcon class="size-8 text-primary" />
+        <div class="trax-avatar h-12 w-12 rounded-full flex items-center justify-center">
+          <TRaxIcon class="size-8 text-primary" />
         </div>
         <div class="space-y-1">
           <p class="ui-heading">{{ COPILOT_NAME }}</p>
@@ -83,8 +83,8 @@
         class="flex gap-2"
         :class="msg.isUser ? 'justify-end' : 'justify-start'"
       >
-        <div v-if="!msg.isUser" :class="JUNO_ICON_CLASS">
-          <JunoIcon class="size-4 text-primary" />
+        <div v-if="!msg.isUser" :class="TRAX_ICON_CLASS">
+          <TRaxIcon class="size-4 text-primary" />
         </div>
         <div
           class="flex flex-col gap-1 max-w-[85%]"
@@ -178,14 +178,14 @@
         </div>
       </div>
       <div v-if="isThinking" class="flex gap-2 justify-start" role="status">
-        <div :class="JUNO_ICON_CLASS">
-          <JunoIcon class="size-4 text-primary" />
+        <div :class="TRAX_ICON_CLASS">
+          <TRaxIcon class="size-4 text-primary" />
         </div>
         <div class="min-w-0 flex-1 max-w-[85%] space-y-3 py-2.5" aria-hidden="true">
           <Skeleton
             v-for="width in THINKING_LINE_WIDTHS"
             :key="width"
-            class="juno-thinking-line h-2.5 animate-none rounded-full"
+            class="trax-thinking-line h-2.5 animate-none rounded-full"
             :class="width"
           />
         </div>
@@ -210,8 +210,8 @@
 </template>
 
 <script setup>
-const JUNO_ICON_CLASS =
-  'juno-avatar mt-0.5 h-6 w-6 shrink-0 rounded-full flex items-center justify-center'
+const TRAX_ICON_CLASS =
+  'trax-avatar mt-0.5 h-6 w-6 shrink-0 rounded-full flex items-center justify-center'
 const THINKING_LINE_WIDTHS = ['w-full', 'w-4/5', 'w-3/5']
 
 import { ref, computed, nextTick, onMounted, watch } from 'vue'
@@ -230,7 +230,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@shared-ui/components/u
 import { Letter } from 'vue-letter'
 import { DotLoader } from '@shared-ui/components/ui/loader'
 import { Eraser, Copy, Reply, StickyNote } from 'lucide-vue-next'
-import JunoIcon from './JunoIcon.vue'
+import TRaxIcon from './TRaxIcon.vue'
 import { useConversationStore } from '@/stores/conversation'
 import { useCopilotStore } from '@/stores/copilot'
 import { useAIAssistantStore } from '@/stores/aiAssistant'
@@ -493,17 +493,17 @@ const addAsPrivateNote = async (content) => {
 </script>
 
 <style scoped>
-.juno-avatar {
+.trax-avatar {
   background: radial-gradient(circle at 30% 25%, hsl(var(--primary) / 0.22), transparent 65%),
     linear-gradient(135deg, hsl(var(--primary) / 0.12), hsl(var(--success) / 0.12));
 }
 
-.juno-thinking-line {
+.trax-thinking-line {
   position: relative;
   overflow: hidden;
 }
 
-.juno-thinking-line::after {
+.trax-thinking-line::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -516,25 +516,25 @@ const addAsPrivateNote = async (content) => {
     transparent 90%
   );
   transform: translateX(-100%);
-  animation: juno-thinking-sweep 2.4s linear infinite;
+  animation: trax-thinking-sweep 2.4s linear infinite;
 }
 
-.juno-thinking-line:nth-child(2)::after {
+.trax-thinking-line:nth-child(2)::after {
   animation-delay: 80ms;
 }
 
-.juno-thinking-line:nth-child(3)::after {
+.trax-thinking-line:nth-child(3)::after {
   animation-delay: 160ms;
 }
 
-@keyframes juno-thinking-sweep {
+@keyframes trax-thinking-sweep {
   to {
     transform: translateX(100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .juno-thinking-line::after {
+  .trax-thinking-line::after {
     animation: none;
     transform: none;
     opacity: 0.6;

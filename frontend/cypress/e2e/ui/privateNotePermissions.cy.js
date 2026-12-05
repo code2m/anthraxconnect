@@ -249,7 +249,7 @@ describe('Private note permissions', () => {
       )
 
       cy.get('body').type('{esc}')
-      cy.contains('button', 'Juno').click()
+      cy.contains('button', 'T-Rax').click()
       cy.wait('@loadCopilot')
       cy.contains('copilot answer')
         .closest('.flex.flex-col.gap-1')
