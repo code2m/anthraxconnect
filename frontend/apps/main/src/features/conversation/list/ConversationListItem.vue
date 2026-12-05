@@ -116,12 +116,12 @@
                 </div>
               </div>
 
-              <!-- Subject -->
-              <p
-                v-if="showSubject && conversation.subject"
-                class="text-xs text-muted-foreground truncate"
-              >
-                {{ conversation.subject }}
+              <!-- Reference number + subject -->
+              <p class="text-xs text-muted-foreground truncate">
+                <span class="tabular-nums">#{{ conversation.reference_number }}</span>
+                <template v-if="showSubject && conversation.subject">
+                  · {{ conversation.subject }}
+                </template>
               </p>
             </div>
 
