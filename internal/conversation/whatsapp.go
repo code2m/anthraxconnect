@@ -13,14 +13,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/countries"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	whatsappChannel "github.com/abhinavxd/libredesk/internal/inbox/channel/whatsapp"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
-	wtmodels "github.com/abhinavxd/libredesk/internal/whatsapp/template/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/countries"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	whatsappChannel "github.com/code2m/anthraxconnect/internal/inbox/channel/whatsapp"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
+	wtmodels "github.com/code2m/anthraxconnect/internal/whatsapp/template/models"
 	"github.com/jmoiron/sqlx"
 )
 

@@ -11,17 +11,17 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/ai"
-	aimodels "github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/aiagent/models"
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	statusmodels "github.com/abhinavxd/libredesk/internal/conversation/status/models"
-	imageutil "github.com/abhinavxd/libredesk/internal/image"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/ai"
+	aimodels "github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/aiagent/models"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	statusmodels "github.com/code2m/anthraxconnect/internal/conversation/status/models"
+	imageutil "github.com/code2m/anthraxconnect/internal/image"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 )
 
 const (

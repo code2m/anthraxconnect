@@ -31,7 +31,7 @@ builds:
     ignore:
       - goos: windows
         goarch: arm
-    binary: libredesk
+    binary: anthraxconnect
     ldflags:
       - -s -w -X "main.buildString={{ .Tag }} ({{ .ShortCommit }} {{ .Date }}, {{ .Os }}/{{ .Arch }})" -X "main.versionString={{ .Tag }}"
     hooks:
@@ -60,8 +60,6 @@ dockers:
     ids:
       - universal
     image_templates:
-      - "{{ if not .Prerelease }}{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-amd64{{ end }}"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-amd64"
       - "{{ if not .Prerelease }}ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:latest-amd64{{ end }}"
       - "ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:{{ .Tag }}-amd64"
     build_flag_templates:
@@ -85,8 +83,6 @@ dockers:
     ids:
       - universal
     image_templates:
-      - "{{ if not .Prerelease }}{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-arm64{{ end }}"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-arm64"
       - "{{ if not .Prerelease }}ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:latest-arm64{{ end }}"
       - "ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:{{ .Tag }}-arm64"
     build_flag_templates:
@@ -111,8 +107,6 @@ dockers:
     ids:
       - universal
     image_templates:
-      - "{{ if not .Prerelease }}{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-armv6{{ end }}"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv6"
       - "{{ if not .Prerelease }}ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:latest-armv6{{ end }}"
       - "ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv6"
     build_flag_templates:
@@ -137,8 +131,6 @@ dockers:
     ids:
       - universal
     image_templates:
-      - "{{ if not .Prerelease }}{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-armv7{{ end }}"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv7"
       - "{{ if not .Prerelease }}ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:latest-armv7{{ end }}"
       - "ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv7"
     build_flag_templates:
@@ -157,19 +149,6 @@ dockers:
       - config.sample.toml
 
 docker_manifests:
-  - name_template: "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest"
-    skip_push: auto
-    image_templates:
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-amd64"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-arm64"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-armv6"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:latest-armv7"
-  - name_template: "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}"
-    image_templates:
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-amd64"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-arm64"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv6"
-      - "{{ .Env.DOCKER_ORG }}/{{ .ProjectName }}:{{ .Tag }}-armv7"
   - name_template: ghcr.io/{{ .Env.GITHUB_ORG }}/{{ .ProjectName }}:latest
     skip_push: auto
     image_templates:

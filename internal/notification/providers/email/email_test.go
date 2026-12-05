@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	notifier "github.com/abhinavxd/libredesk/internal/notification"
+	notifier "github.com/code2m/anthraxconnect/internal/notification"
 	"github.com/jhillyerd/enmime/v2"
 	"github.com/stretchr/testify/require"
 )

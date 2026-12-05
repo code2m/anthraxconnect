@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/crypto"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/crypto"
 	"github.com/jmoiron/sqlx/types"
 	"github.com/zerodha/logf"
 )
@@ -255,23 +255,23 @@ func (t *httpTool) Execute(ctx context.Context, args string) (string, error) {
 	// only, never advertised to the model. The verified header is always sent (defaulting to
 	// false) so a tool can distinguish an OTP-verified contact from a self-claimed one.
 	if t.tctx.ContactID != 0 {
-		req.Header.Set("X-Libredesk-Contact-Id", strconv.Itoa(t.tctx.ContactID))
+		req.Header.Set("X-AnthraxConnect-Contact-Id", strconv.Itoa(t.tctx.ContactID))
 	}
 	if t.tctx.ContactExternalID != "" {
-		req.Header.Set("X-Libredesk-Contact-External-Id", t.tctx.ContactExternalID)
+		req.Header.Set("X-AnthraxConnect-Contact-External-Id", t.tctx.ContactExternalID)
 	}
 	if t.tctx.ContactType != "" {
-		req.Header.Set("X-Libredesk-Contact-Type", t.tctx.ContactType)
+		req.Header.Set("X-AnthraxConnect-Contact-Type", t.tctx.ContactType)
 	}
 	if email := t.tctx.contactEmail(); email != "" {
-		req.Header.Set("X-Libredesk-Contact-Email", email)
+		req.Header.Set("X-AnthraxConnect-Contact-Email", email)
 	}
-	req.Header.Set("X-Libredesk-Contact-Verified", strconv.FormatBool(t.tctx.verified()))
+	req.Header.Set("X-AnthraxConnect-Contact-Verified", strconv.FormatBool(t.tctx.verified()))
 	if t.tctx.ConversationUUID != "" {
-		req.Header.Set("X-Libredesk-Conversation-UUID", t.tctx.ConversationUUID)
+		req.Header.Set("X-AnthraxConnect-Conversation-UUID", t.tctx.ConversationUUID)
 	}
 	if t.tctx.InboxID != 0 {
-		req.Header.Set("X-Libredesk-Inbox-Id", strconv.Itoa(t.tctx.InboxID))
+		req.Header.Set("X-AnthraxConnect-Inbox-Id", strconv.Itoa(t.tctx.InboxID))
 	}
 	if t.tctx.OnToolRequest != nil {
 		t.tctx.OnToolRequest(t.tool.Name, t.tool.DisplayName)

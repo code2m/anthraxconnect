@@ -7,19 +7,22 @@ import (
 	"testing"
 )
 
-const updatesPayload = `{
-    "update": {
-        "release_version": "v2.7.1",
-        "release_date": "2026-08-12",
-        "url": "https://github.com/abhinavxd/libredesk/releases/tag/v2.7.1",
-        "description": "Bug fixes and improvements."
-    },
-    "messages": []
+const releasePayload = `{
+    "tag_name": "v1.2.3",
+    "name": "AnthraxConnect v1.2.3",
+    "body": "## Changes\n- Bug fixes and improvements.",
+    "html_url": "https://github.com/code2m/anthraxconnect/releases/tag/v1.2.3",
+    "published_at": "2026-12-01T10:30:00Z",
+    "draft": false,
+    "prerelease": false
 }`
 
 func TestFetchAppUpdateSuccess(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_, _ = w.Write([]byte(updatesPayload))
+		if got := r.Header.Get("Accept"); got != "application/vnd.github+json" {
+			t.Errorf("Accept header = %q", got)
+		}
+		_, _ = w.Write([]byte(releasePayload))
 	}))
 	defer srv.Close()
 
@@ -27,20 +30,38 @@ func TestFetchAppUpdateSuccess(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if out.Update.ReleaseVersion != "v2.7.1" {
-		t.Fatalf("got release version %q, want v2.7.1", out.Update.ReleaseVersion)
+	if out == nil {
+		t.Fatal("expected an update result")
 	}
-	if out.Update.ReleaseDate != "2026-08-12" {
-		t.Fatalf("got release date %q, want 2026-08-12", out.Update.ReleaseDate)
+	if out.Update.ReleaseVersion != "v1.2.3" {
+		t.Fatalf("got release version %q, want v1.2.3", out.Update.ReleaseVersion)
 	}
-	if out.Update.URL != "https://github.com/abhinavxd/libredesk/releases/tag/v2.7.1" {
+	if out.Update.ReleaseDate != "2026-12-01" {
+		t.Fatalf("got release date %q, want 2026-12-01", out.Update.ReleaseDate)
+	}
+	if out.Update.URL != "https://github.com/code2m/anthraxconnect/releases/tag/v1.2.3" {
 		t.Fatalf("got url %q", out.Update.URL)
 	}
-	if out.Update.Description != "Bug fixes and improvements." {
+	if out.Update.Description != "AnthraxConnect v1.2.3" {
 		t.Fatalf("got description %q", out.Update.Description)
 	}
-	if len(out.Messages) != 0 {
-		t.Fatalf("got %d messages, want 0", len(out.Messages))
+	if out.Update.IsNew {
+		t.Fatal("IsNew must only be set by the caller")
+	}
+}
+
+func TestFetchAppUpdateNoReleaseIsNotAnError(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+
+	out, err := fetchAppUpdate(srv.Client(), srv.URL)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if out != nil {
+		t.Fatalf("expected nil result for a missing release, got %+v", out)
 	}
 }
 
@@ -56,6 +77,13 @@ func TestFetchAppUpdateNon200(t *testing.T) {
 	}
 	if out != nil {
 		t.Fatalf("expected nil result on error, got %+v", out)
+	}
+}
+
+func TestReleaseDescriptionFallsBackToBody(t *testing.T) {
+	got := releaseDescription(githubRelease{Body: "## Fixes\nDetails"})
+	if got != "Fixes" {
+		t.Fatalf("got %q, want %q", got, "Fixes")
 	}
 }
 

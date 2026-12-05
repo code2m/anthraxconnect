@@ -4,12 +4,12 @@ import (
 	"testing"
 	"time"
 
-	auth_ "github.com/abhinavxd/libredesk/internal/auth"
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/helpcenter"
-	"github.com/abhinavxd/libredesk/internal/testutil"
-	"github.com/abhinavxd/libredesk/internal/user"
 	"github.com/alicebob/miniredis/v2"
+	auth_ "github.com/code2m/anthraxconnect/internal/auth"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/helpcenter"
+	"github.com/code2m/anthraxconnect/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/user"
 	"github.com/redis/go-redis/v9"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
@@ -50,13 +50,13 @@ func TestAgentAccessRefusedOnHelpCenterDomain(t *testing.T) {
 		t.Fatal(err)
 	}
 	var cookie fasthttp.Cookie
-	cookie.SetKey("libredesk_session")
+	cookie.SetKey("anthraxconnect_session")
 	if !login.RequestCtx.Response.Header.Cookie(&cookie) {
 		t.Fatal("missing session cookie")
 	}
 	sessionRequest := func(uri string) *fastglue.Request {
 		r := initializedRequest(uri)
-		r.RequestCtx.Request.Header.SetCookie("libredesk_session", string(cookie.Value()))
+		r.RequestCtx.Request.Header.SetCookie("anthraxconnect_session", string(cookie.Value()))
 		return r
 	}
 	checkAppSession := func(t *testing.T) {

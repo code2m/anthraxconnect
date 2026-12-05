@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat/proactive"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat/proactive"
 )
 
 func (m *Manager) CreateProactiveConversation(delivery proactive.Delivery, contactID int, reply string, attrs, meta map[string]any, maxConversations int, window time.Duration) (models.Message, error) {

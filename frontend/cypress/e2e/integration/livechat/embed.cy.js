@@ -87,7 +87,7 @@ describe('Live chat widget embedded on a host page', () => {
         })
       }).as('recoveredConversation')
       cy.window().then((win) => {
-        const frame = win.Libredesk.iframe.contentWindow
+        const frame = win.AnthraxConnect.iframe.contentWindow
         frame.dispatchEvent(new frame.Event('online'))
       })
       cy.wait('@recoveredConversation').its('response.statusCode').should('eq', 200)

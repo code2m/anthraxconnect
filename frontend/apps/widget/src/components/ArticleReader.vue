@@ -41,7 +41,7 @@ const scroller = () => {
 }
 
 const onMessage = (event) => {
-  if (event.origin !== frameOrigin.value || event.data?.source !== 'libredesk-hc-embed') return
+  if (event.origin !== frameOrigin.value || event.data?.source !== 'anthraxconnect-hc-embed') return
   if (event.data.type === 'loaded') {
     ready.value = true
     height.value = '100%'

@@ -106,7 +106,7 @@
     document.querySelectorAll('[data-hc-theme]').forEach(function (button) {
         button.addEventListener('click', function () {
             var dark = root.classList.toggle('hc-dark');
-            try { localStorage.setItem('libredesk-hc-theme', dark ? 'dark' : 'light'); } catch (e) {}
+            try { localStorage.setItem('anthraxconnect-hc-theme', dark ? 'dark' : 'light'); } catch (e) {}
         });
     });
 })();
@@ -172,7 +172,7 @@
             if (!target) return;
             event.preventDefault();
             var top = target.getBoundingClientRect().top + window.scrollY;
-            parent.postMessage({ source: 'libredesk-hc-embed', type: 'scroll', top: Math.max(top - 12, 0) }, '*');
+            parent.postMessage({ source: 'anthraxconnect-hc-embed', type: 'scroll', top: Math.max(top - 12, 0) }, '*');
             if (history.replaceState) history.replaceState(null, '', '#' + id);
         });
 
@@ -181,9 +181,9 @@
             var height = Math.ceil(document.body.getBoundingClientRect().height);
             if (height === last) return;
             last = height;
-            parent.postMessage({ source: 'libredesk-hc-embed', type: 'height', height: height }, '*');
+            parent.postMessage({ source: 'anthraxconnect-hc-embed', type: 'height', height: height }, '*');
         };
-        parent.postMessage({ source: 'libredesk-hc-embed', type: 'loaded' }, '*');
+        parent.postMessage({ source: 'anthraxconnect-hc-embed', type: 'loaded' }, '*');
         new ResizeObserver(report).observe(document.body);
         report();
     })();
@@ -197,7 +197,7 @@
 {{ if .Data.HelpCenter.WidgetInboxUUID }}
 <script>
 (function () {
-    window.LibredeskSettings = { baseURL: {{ .Data.HelpCenter.WidgetRootURL }}, inboxID: {{ .Data.HelpCenter.WidgetInboxUUID }} };
+    window.AnthraxConnectSettings = { baseURL: {{ .Data.HelpCenter.WidgetRootURL }}, inboxID: {{ .Data.HelpCenter.WidgetInboxUUID }} };
     var s = document.createElement('script');
     s.async = true;
     s.src = {{ .Data.HelpCenter.WidgetRootURL }} + '/widget.js';

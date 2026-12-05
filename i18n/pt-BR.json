@@ -194,7 +194,7 @@
   "admin.ai.tool.reservedName": "Este nome está reservado para uma ferramenta integrada. Escolha um nome diferente.",
   "admin.ai.tool.turnOffVerification": "Desligar",
   "admin.ai.tool.turnOffVerificationBody": "Com a verificação ativada, o Anthrax Connect envia por e-mail ao cliente um código único e executa essa ferramenta somente após ele inseri-lo. Desligá-lo permite que qualquer pessoa no chat acione a ferramenta.",
-  "admin.ai.tool.turnOffVerificationEndpoint": "Se a ferramenta acessar dados confidenciais ou executar ações, seu endpoint deverá autenticar o próprio cliente. Cada solicitação carrega um cabeçalho X-Libredesk-Contact-Verified.",
+  "admin.ai.tool.turnOffVerificationEndpoint": "Se a ferramenta acessar dados confidenciais ou executar ações, seu endpoint deverá autenticar o próprio cliente. Cada solicitação carrega um cabeçalho X-AnthraxConnect-Contact-Verified.",
   "admin.ai.tool.turnOffVerificationTitle": "Desativar a autenticação do cliente?",
   "admin.ai.tools": "Ferramentas",
   "admin.ai.toolsHelp": "As ferramentas permitem que o assistente chame suas próprias APIs para buscar ou atualizar dados enquanto responde. Uma ferramenta é compartilhada por todos os assistentes com acesso a ela, e o modelo decide quando chamá-la a partir do nome e da descrição, portanto, mantenha-os precisos.",

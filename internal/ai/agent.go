@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
 )
 
 const (

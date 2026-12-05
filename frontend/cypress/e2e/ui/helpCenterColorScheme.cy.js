@@ -233,7 +233,7 @@ describe('Help center color scheme', () => {
 
       cy.get('[data-hc-theme]').filter(':visible').first().click()
       html().should('have.class', 'hc-dark')
-      cy.window().its('localStorage').invoke('getItem', 'libredesk-hc-theme').should('eq', 'dark')
+      cy.window().its('localStorage').invoke('getItem', 'anthraxconnect-hc-theme').should('eq', 'dark')
 
       visitAs(created.system, false)
       html().should('have.class', 'hc-dark')

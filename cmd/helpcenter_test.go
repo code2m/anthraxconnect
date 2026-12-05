@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
 	"github.com/alicebob/miniredis/v2"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
 	"github.com/knadh/stuffbin"
 	"github.com/redis/go-redis/v9"
 	"github.com/valyala/fasthttp"

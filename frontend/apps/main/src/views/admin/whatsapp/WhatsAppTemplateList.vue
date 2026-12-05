@@ -147,7 +147,7 @@ const whatsappInboxes = computed(() =>
   inboxStore.inboxes.filter((inb) => inb.channel === 'whatsapp')
 )
 
-const RESERVED_NAME_PREFIX = 'libredesk_csat_'
+const RESERVED_NAME_PREFIX = 'anthraxconnect_csat_'
 
 const STATUS_BADGE_VARIANT = {
   APPROVED: 'success',

@@ -3,8 +3,8 @@ package notifier
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/notification/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/zerodha/logf"
 )
 

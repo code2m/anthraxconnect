@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	authzModels "github.com/abhinavxd/libredesk/internal/authz/models"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	vmodels "github.com/abhinavxd/libredesk/internal/view/models"
+	authzModels "github.com/code2m/anthraxconnect/internal/authz/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	vmodels "github.com/code2m/anthraxconnect/internal/view/models"
 	"github.com/jmoiron/sqlx/types"
 )
 

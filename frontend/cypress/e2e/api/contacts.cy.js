@@ -8,7 +8,7 @@ describe('API: contacts', () => {
   let noteId
 
   // Contact updates are multipart/form-data and cy.api mangles them (CSRF header, empty body).
-  const boundary = 'libredeskcypressboundary'
+  const boundary = 'anthraxconnectcypressboundary'
   const updateContact = (id, fields, options = {}) => {
     const body = Object.entries(fields)
       .map(([k, v]) => `--${boundary}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`)

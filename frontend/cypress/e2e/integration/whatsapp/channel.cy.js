@@ -1,4 +1,4 @@
-// Needs the app running with whatsapp.api_url pointed at the mock Graph API (LIBREDESK_WHATSAPP__API_URL), else the suite stops.
+// Needs the app running with whatsapp.api_url pointed at the mock Graph API (ANTHRAXCONNECT_WHATSAPP__API_URL), else the suite stops.
 
 import { hoursAgo, inboundPayload, statusPayload, templateStatusPayload } from '../../../support/whatsapp'
 
@@ -51,7 +51,7 @@ describe('WhatsApp channel', () => {
     }, { failOnStatusCode: false }).then(({ status, body }) => {
       expect(
         status,
-        'creating the inbox needs whatsapp.api_url pointed at the mock (LIBREDESK_WHATSAPP__API_URL)'
+        'creating the inbox needs whatsapp.api_url pointed at the mock (ANTHRAXCONNECT_WHATSAPP__API_URL)'
       ).to.eq(200)
       inboxID = body.data.id
       expect(body.data.webhook_url, 'callback url').to.contain(`/webhooks/whatsapp/${inboxID}`)
@@ -386,7 +386,7 @@ describe('WhatsApp channel', () => {
   it('provisions the CSAT template and sends it when the conversation is resolved', () => {
     let csatName
     cy.then(() => {
-      csatName = `libredesk_csat_${inboxID}`
+      csatName = `anthraxconnect_csat_${inboxID}`
     })
 
     cy.waPoll(
@@ -493,7 +493,7 @@ describe('WhatsApp channel', () => {
         message: '', sender_type: 'agent', whatsapp_template_id: carousel.id, whatsapp_template_params: {}
       }, { failOnStatusCode: false }).then(({ status, body }) => {
         expect(status).to.eq(400)
-        expect(body.message).to.contain('content libredesk cannot send')
+        expect(body.message).to.contain('content anthraxconnect cannot send')
       })
     })
     cy.waMetaCalls((request) => request.body?.template?.name === carouselName).should('have.length', 0)

@@ -174,7 +174,7 @@
   "admin.inbox.livechat.homeScreen.fadeBackground": "Achtergrond laten vervagen",
   "admin.inbox.livechat.homeScreen.fadeBackground.description": "Laat de achtergrond van de koptekst overvloeien in het contentgebied eronder",
   "admin.inbox.livechat.homeScreen.headerTextColor.description": "Kleur van de begroetings- en introductietekst op het startscherm",
-  "admin.inbox.livechat.installation.identity.addJwt": "Voeg de ondertekende JWT toe aan LibredeskSettings:",
+  "admin.inbox.livechat.installation.identity.addJwt": "Voeg de ondertekende JWT toe aan AnthraxConnectSettings:",
   "admin.inbox.livechat.installation.identity.description": "Verifieer ingelogde gebruikers zodat gesprekken aan hun echte accounts worden gekoppeld en gebruikers zich niet voor elkaar kunnen uitgeven.",
   "admin.inbox.livechat.installation.identity.howItWorks": "Je server genereert een ondertekende JWT met de gegevens van de gebruiker. Gebruik de geheime sleutel van het tabblad Beveiliging om deze te ondertekenen met het HS256-algoritme.",
   "admin.inbox.livechat.installation.identity.secretWarning": "Stel de geheime sleutel nooit bloot in code aan de clientzijde. Genereer de JWT altijd op je server.",

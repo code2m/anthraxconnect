@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/automation/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/automation/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 )
 
 // evalConversationRules evaluates a list of rules against a given conversation.

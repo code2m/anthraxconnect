@@ -1,7 +1,7 @@
 package main
 
 import (
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
 	"github.com/zerodha/fastglue"
 )
 

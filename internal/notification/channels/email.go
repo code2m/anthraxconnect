@@ -3,7 +3,7 @@ package channels
 import (
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
 )
 
 type EmailQueue interface {

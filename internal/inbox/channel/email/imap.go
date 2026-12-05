@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/emersion/go-imap/v2"
 	"github.com/emersion/go-imap/v2/imapclient"
 	"github.com/emersion/go-message/charset"
@@ -212,7 +212,7 @@ func (e *Email) fetchAndProcessMessages(ctx context.Context, client *imapclient.
 				HeaderFields: []string{
 					headerAutoSubmitted,
 					headerAutoreply,
-					headerLibredeskLoopPrevention,
+					headerAnthraxConnectLoopPrevention,
 					headerAliasVerification,
 					headerMessageID,
 				},
@@ -303,7 +303,7 @@ func (e *Email) fetchAndProcessMessages(ctx context.Context, client *imapclient.
 					isLoop = true
 				}
 				verificationToken = strings.TrimSpace(envelope.GetHeader(headerAliasVerification))
-				ownVerification = strings.EqualFold(strings.TrimSpace(envelope.GetHeader(headerLibredeskLoopPrevention)), e.uuid)
+				ownVerification = strings.EqualFold(strings.TrimSpace(envelope.GetHeader(headerAnthraxConnectLoopPrevention)), e.uuid)
 
 				// Extract Message-Id from raw headers as fallback for problematic Message IDs
 				extractedMessageID = extractMessageIDFromHeaders(envelope)
@@ -672,7 +672,7 @@ func isAutoReply(envelope *enmime.Envelope) bool {
 
 // isLoopMessage accepts the UUID identity and legacy owned-address identities during upgrades.
 func (e *Email) isLoopMessage(envelope *enmime.Envelope) bool {
-	loopHeader := strings.TrimSpace(envelope.GetHeader(headerLibredeskLoopPrevention))
+	loopHeader := strings.TrimSpace(envelope.GetHeader(headerAnthraxConnectLoopPrevention))
 	if loopHeader == "" {
 		return false
 	}

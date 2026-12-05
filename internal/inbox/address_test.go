@@ -3,7 +3,7 @@ package inbox
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/inbox/models"
 	"github.com/stretchr/testify/require"
 )
 

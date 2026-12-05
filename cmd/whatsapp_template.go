@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	whatsappChannel "github.com/abhinavxd/libredesk/internal/inbox/channel/whatsapp"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
-	wtmodels "github.com/abhinavxd/libredesk/internal/whatsapp/template/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	whatsappChannel "github.com/code2m/anthraxconnect/internal/inbox/channel/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
+	wtmodels "github.com/code2m/anthraxconnect/internal/whatsapp/template/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

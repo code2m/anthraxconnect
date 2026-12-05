@@ -1,13 +1,13 @@
 # Try to get the commit hash from 1) git 2) the VERSION file 3) fallback.
-LAST_COMMIT := $(or $(shell git rev-parse --short HEAD 2> /dev/null),$(shell head -n 1 VERSION | grep -oP -m 1 "^[a-z0-9]+$$"), "")
+LAST_COMMIT := $(or $(shell git rev-parse --short HEAD 2> /dev/null),unknown)
 
 # Try to get the semver from 1) git 2) the VERSION file 3) fallback.
-VERSION := $(or $(LIBREDESK_VERSION),$(shell git describe --tags --abbrev=0 2> /dev/null),$(shell grep -oP 'tag: \Kv\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?' VERSION),"v0.0.0")
+VERSION := $(or $(ANTHRAXCONNECT_VERSION),$(shell git describe --tags --abbrev=0 2> /dev/null),$(shell sed -n '1p' VERSION 2> /dev/null),v0.0.0)
 
 BUILDSTR := ${VERSION} (\#${LAST_COMMIT} $(shell date -u +"%Y-%m-%dT%H:%M:%S%z"))
 
 # Binary names and paths
-BIN := libredesk
+BIN := anthraxconnect
 FRONTEND_DIR := frontend
 FRONTEND_DIST := ${FRONTEND_DIR}/dist
 WIDGET_JS_MIN := static/widget.min.js
@@ -54,7 +54,7 @@ frontend-build-widget: install-deps
 .PHONY: run-backend
 run-backend:
 	@echo "→ Running backend..."
-	CGO_ENABLED=0 go run -ldflags="-s -w -X 'main.buildString=${BUILDSTR}' -X 'main.versionString=${VERSION}' -X 'github.com/abhinavxd/libredesk/internal/version.Version=${VERSION}' -X 'main.frontendDir=frontend/dist'" ./cmd/
+	CGO_ENABLED=0 go run -ldflags="-s -w -X 'main.buildString=${BUILDSTR}' -X 'main.versionString=${VERSION}' -X 'github.com/code2m/anthraxconnect/internal/version.Version=${VERSION}' -X 'main.frontendDir=frontend/dist'" ./cmd/
 
 # Run the JS frontend server in development mode (main app only).
 .PHONY: run-frontend
@@ -85,7 +85,7 @@ run-frontend-widget:
 build-backend: $(STUFFBIN)
 	@echo "→ Building backend..."
 	@CGO_ENABLED=0 go build \
-		-ldflags="-X 'main.buildString=${BUILDSTR}' -X 'main.versionString=${VERSION}' -X 'github.com/abhinavxd/libredesk/internal/version.Version=${VERSION}' -s -w" \
+		-ldflags="-X 'main.buildString=${BUILDSTR}' -X 'main.versionString=${VERSION}' -X 'github.com/code2m/anthraxconnect/internal/version.Version=${VERSION}' -s -w" \
 		-o ${BIN} cmd/*.go
 
 # Main build target: builds both frontend and backend, then stuffs static assets into the binary.
@@ -112,15 +112,15 @@ test:
 	@echo "→ Running Go tests..."
 	go test -count=1 ./...
 	@echo "→ Running frontend tests..."
-	cd ${FRONTEND_DIR} && npx pnpm install --frozen-lockfile && npx pnpm test:run
+	cd ${FRONTEND_DIR} && pnpm install --frozen-lockfile && pnpm test:run
 
 # Start a throwaway Postgres for integration tests. Remove it with `make test-db-down`.
 .PHONY: test-db
 test-db:
-	docker run -d --name libredesk-test-db -p 127.0.0.1:5433:5432 \
-		-e POSTGRES_USER=libredesk -e POSTGRES_PASSWORD=libredesk -e POSTGRES_DB=libredesk \
+	docker run -d --name anthraxconnect-test-db -p 127.0.0.1:5433:5432 \
+		-e POSTGRES_USER=anthraxconnect -e POSTGRES_PASSWORD=anthraxconnect -e POSTGRES_DB=anthraxconnect \
 		postgres:17-alpine
 
 .PHONY: test-db-down
 test-db-down:
-	docker rm -f libredesk-test-db
+	docker rm -f anthraxconnect-test-db

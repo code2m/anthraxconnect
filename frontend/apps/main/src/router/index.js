@@ -697,7 +697,7 @@ const router = createRouter({
 })
 
 const preloadErrors = new WeakSet()
-const reloadKey = 'libredesk:preload-reload'
+const reloadKey = 'anthraxconnect:preload-reload'
 
 window.addEventListener('vite:preloadError', (event) => {
   preloadErrors.add(event.payload)

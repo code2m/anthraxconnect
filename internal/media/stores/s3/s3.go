@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/media"
-	"github.com/abhinavxd/libredesk/internal/media/models"
+	"github.com/code2m/anthraxconnect/internal/media"
+	"github.com/code2m/anthraxconnect/internal/media/models"
 	"github.com/rhnvrm/simples3"
 )
 

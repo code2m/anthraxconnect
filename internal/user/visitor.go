@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/volatiletech/null/v9"
 )
 

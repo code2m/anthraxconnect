@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 )
 
 // ErrTooManyGroups is returned when a filter exceeds MaxFilterGroups. Callers map it to a user-facing error.

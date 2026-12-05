@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/lib/pq"
 	"github.com/volatiletech/null/v9"
 	"golang.org/x/crypto/bcrypt"

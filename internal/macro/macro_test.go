@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/macro/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/macro/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx"
 	"github.com/zerodha/logf"
 )

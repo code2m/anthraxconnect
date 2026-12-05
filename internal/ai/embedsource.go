@@ -6,8 +6,8 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 )
 
 // embedItem is one indexable row, normalized across the content types that can be embedded.

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/testutil"
-	"github.com/abhinavxd/libredesk/internal/webhook/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/webhook/models"
 	"github.com/zerodha/logf"
 )
 
@@ -87,10 +87,10 @@ func (r *recordingReceiver) ServeHTTP(w http.ResponseWriter, req *http.Request) 
 	body, _ := io.ReadAll(req.Body)
 	r.mu.Lock()
 	r.deliveries = append(r.deliveries, receivedDelivery{
-		deliveryID: req.Header.Get("X-Libredesk-Delivery-Id"),
-		attempt:    req.Header.Get("X-Libredesk-Delivery-Attempt"),
-		event:      req.Header.Get("X-Libredesk-Event"),
-		signature:  req.Header.Get("X-Libredesk-Signature"),
+		deliveryID: req.Header.Get("X-AnthraxConnect-Delivery-Id"),
+		attempt:    req.Header.Get("X-AnthraxConnect-Delivery-Attempt"),
+		event:      req.Header.Get("X-AnthraxConnect-Event"),
+		signature:  req.Header.Get("X-AnthraxConnect-Signature"),
 		body:       string(body),
 	})
 	status := http.StatusOK
@@ -121,7 +121,7 @@ func TestRetriedDeliveriesKeepTheirIdentityBodyAndSignature(t *testing.T) {
 		t.Fatalf("the first delivery lacks its id or signature: %+v", first)
 	}
 	if first.event != string(models.EventConversationCreated) {
-		t.Fatalf("X-Libredesk-Event = %q", first.event)
+		t.Fatalf("X-AnthraxConnect-Event = %q", first.event)
 	}
 	for index, delivery := range deliveries {
 		if delivery.deliveryID != first.deliveryID || delivery.body != first.body || delivery.signature != first.signature {

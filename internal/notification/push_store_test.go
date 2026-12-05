@@ -3,8 +3,8 @@ package notifier
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 )
 
 func newTestPushStore(t *testing.T) (*sqlPushStore, int, int) {

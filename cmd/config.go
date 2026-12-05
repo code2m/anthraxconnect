@@ -3,8 +3,8 @@ package main
 import (
 	"encoding/json"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	oidcmodels "github.com/abhinavxd/libredesk/internal/oidc/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	oidcmodels "github.com/code2m/anthraxconnect/internal/oidc/models"
 	"github.com/zerodha/fastglue"
 )
 

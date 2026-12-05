@@ -1,9 +1,9 @@
 node_modules
 config.toml
 config.toml.*
-libredesk.bin
-libredesk
-libredesk.exe
+anthraxconnect.bin
+anthraxconnect
+anthraxconnect.exe
 uploads
 .env
 dist/
@@ -18,3 +18,5 @@ WHITELABEL.private.md
 backups/
 *.dump
 .DS_Store
+coverage/
+*.log

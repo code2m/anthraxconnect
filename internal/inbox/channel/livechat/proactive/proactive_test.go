@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/google/uuid"
 	"github.com/zerodha/logf"
 )

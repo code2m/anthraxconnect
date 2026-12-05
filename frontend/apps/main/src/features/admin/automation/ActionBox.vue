@@ -363,6 +363,6 @@ const addAction = () => {
 }
 
 const emitUpdate = (index) => {
-  emit('update-actions', actions, index)
+  emit('update-actions', actions.value, index)
 }
 </script>

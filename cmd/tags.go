@@ -3,8 +3,8 @@ package main
 import (
 	"strconv"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	tmodels "github.com/abhinavxd/libredesk/internal/tag/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	tmodels "github.com/code2m/anthraxconnect/internal/tag/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

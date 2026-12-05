@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	authzmodels "github.com/abhinavxd/libredesk/internal/authz/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	searchmanager "github.com/abhinavxd/libredesk/internal/search"
-	smodels "github.com/abhinavxd/libredesk/internal/search/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	authzmodels "github.com/code2m/anthraxconnect/internal/authz/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	searchmanager "github.com/code2m/anthraxconnect/internal/search"
+	smodels "github.com/code2m/anthraxconnect/internal/search/models"
 	"github.com/zerodha/fastglue"
 )
 

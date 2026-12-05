@@ -9,10 +9,10 @@ let widget
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'performance'] })
   window.history.replaceState({}, '', '/pricing')
-  delete window.__libredeskWidgetLoaded
+  delete window.__anthraxconnectWidgetLoaded
   window.eval(source)
-  vi.spyOn(window.Libredesk.prototype, 'init').mockImplementation(() => {})
-  widget = new window.Libredesk({ baseURL: window.location.origin, inboxID: 'test' })
+  vi.spyOn(window.AnthraxConnect.prototype, 'init').mockImplementation(() => {})
+  widget = new window.AnthraxConnect({ baseURL: window.location.origin, inboxID: 'test' })
   vi.spyOn(widget, 'renderPreviews').mockImplementation(() => { widget.previewHost = {} })
   vi.spyOn(widget, 'postToIframe').mockImplementation(() => {})
   Object.defineProperty(document, 'hidden', { configurable: true, value: false })

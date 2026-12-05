@@ -213,7 +213,7 @@ describe('Live chat inbox form layout', () => {
       cy.inboxSection('Identity verification').should('contain', 'external_user_id')
 
       cy.openInboxSection('JavaScript API')
-      cy.inboxSection('JavaScript API').should('contain', 'Libredesk')
+      cy.inboxSection('JavaScript API').should('contain', 'AnthraxConnect')
     })
   })
 

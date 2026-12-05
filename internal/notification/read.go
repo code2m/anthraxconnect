@@ -5,9 +5,9 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/abhinavxd/libredesk/internal/authz"
-	"github.com/abhinavxd/libredesk/internal/notification/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/authz"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/volatiletech/null/v9"
 )
 

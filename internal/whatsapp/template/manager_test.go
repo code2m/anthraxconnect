@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/testutil"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
-	"github.com/abhinavxd/libredesk/internal/whatsapp/template/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/whatsapp/template/models"
 	"github.com/jmoiron/sqlx"
 	"github.com/knadh/go-i18n"
 	"github.com/zerodha/logf"
@@ -283,7 +283,7 @@ func TestHandleStatusUpdateIgnoresUnknownRowsAndEvents(t *testing.T) {
 	if err := m.HandleStatusUpdate(inboxID, "", "", "en_US", "APPROVED", ""); err == nil {
 		t.Fatal("expected an error when the payload identifies no template")
 	}
-	// An event libredesk does not model must not touch the row or fail the delivery.
+	// An event anthraxconnect does not model must not touch the row or fail the delivery.
 	if err := m.HandleStatusUpdate(inboxID, "1", "any", "en_US", "PENDING_DELETION", ""); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -324,7 +324,7 @@ func TestDelete(t *testing.T) {
 	}
 }
 
-// The CSAT template is provisioned by libredesk, so deleting it would break resolved-conversation surveys.
+// The CSAT template is provisioned by anthraxconnect, so deleting it would break resolved-conversation surveys.
 func TestDeleteRejectsReservedTemplate(t *testing.T) {
 	m, db := testManager(t, metaOK("999"))
 	inboxID := seedInbox(t, db)
@@ -592,7 +592,7 @@ func TestEnsureReservedCreatesThenEdits(t *testing.T) {
 		t.Fatalf("unchanged content must not be resubmitted: submits=%d edits=%d", len(submitted), len(edited))
 	}
 
-	// While the template is pending review Meta refuses edits, so libredesk must hold them back.
+	// While the template is pending review Meta refuses edits, so anthraxconnect must hold them back.
 	changed := desired
 	changed.BodyContent = "Rate us, please"
 	if err := m.EnsureReserved(context.Background(), changed); err != nil {

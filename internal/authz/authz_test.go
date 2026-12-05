@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	tmodels "github.com/abhinavxd/libredesk/internal/team/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	tmodels "github.com/code2m/anthraxconnect/internal/team/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/knadh/go-i18n"
 	"github.com/lib/pq"
 	"github.com/volatiletech/null/v9"

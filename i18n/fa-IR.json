@@ -161,7 +161,7 @@
   "admin.inbox.livechat.homeScreen.fadeBackground": "محو کردن پس‌زمینه",
   "admin.inbox.livechat.homeScreen.fadeBackground.description": "ترکیب پس‌زمینه هدر با ناحیه محتوای پایین",
   "admin.inbox.livechat.homeScreen.headerTextColor.description": "رنگ متن خوشامدگویی و معرفی در صفحه اصلی",
-  "admin.inbox.livechat.installation.identity.addJwt": "JWT امضا شده را به LibredeskSettings اضافه کنید:",
+  "admin.inbox.livechat.installation.identity.addJwt": "JWT امضا شده را به AnthraxConnectSettings اضافه کنید:",
   "admin.inbox.livechat.installation.identity.description": "کاربران وارد شده را تایید کنید تا مکالمات به حساب‌های واقعی آن‌ها متصل شود و کاربران نتوانند هویت یکدیگر را جعل کنند.",
   "admin.inbox.livechat.installation.identity.howItWorks": "سرور شما یک JWT امضا شده حاوی اطلاعات کاربر تولید می‌کند. از کلید رمز در تب امنیت برای امضای آن با الگوریتم HS256 استفاده کنید.",
   "admin.inbox.livechat.installation.identity.secretWarning": "هرگز کلید رمز را در کد سمت کلاینت قرار ندهید. همیشه JWT را در سرور خود تولید کنید.",

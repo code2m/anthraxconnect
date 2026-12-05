@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
-	"github.com/abhinavxd/libredesk/internal/whatsapp/template/models"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/whatsapp/template/models"
 	"github.com/volatiletech/null/v9"
 )
 

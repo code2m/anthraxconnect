@@ -5,11 +5,11 @@ import (
 	"slices"
 	"time"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	"github.com/abhinavxd/libredesk/internal/ws"
-	wsmodels "github.com/abhinavxd/libredesk/internal/ws/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	"github.com/code2m/anthraxconnect/internal/ws"
+	wsmodels "github.com/code2m/anthraxconnect/internal/ws/models"
 )
 
 // broadcastConv shadows the per-user fields (another agent's unread state) out of the shared payload.

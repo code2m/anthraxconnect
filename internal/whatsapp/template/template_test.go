@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
-	"github.com/abhinavxd/libredesk/internal/whatsapp/template/models"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/whatsapp/template/models"
 	"github.com/volatiletech/null/v9"
 )
 
@@ -19,7 +19,7 @@ func TestBuildSubmissionCSATButtonExample(t *testing.T) {
 	}})
 	sub, err := buildSubmission(models.Template{
 		InboxID:      2,
-		Name:         "libredesk_csat_2",
+		Name:         "anthraxconnect_csat_2",
 		Language:     "en_US",
 		Category:     "UTILITY",
 		BodyContent:  "Your conversation has been resolved.",
@@ -78,7 +78,7 @@ func TestBuildSubmissionNamedBodyAndHeaderExample(t *testing.T) {
 		HeaderType:    null.StringFrom("TEXT"),
 		HeaderContent: null.StringFrom("Order {{order_id}}"),
 		BodyContent:   "Hi {{name}}, order {{order_id}} shipped.",
-		FooterContent: null.StringFrom("Libredesk"),
+		FooterContent: null.StringFrom("AnthraxConnect"),
 		SampleValues:  json.RawMessage(`{"name":"Ravi","order_id":"A1"}`),
 	})
 	if err != nil {
@@ -261,7 +261,7 @@ func TestMetaToRow(t *testing.T) {
 		Components: []whatsapp.TemplateComponent{
 			{Type: "header", Format: "text", Text: "Order {{1}}"},
 			{Type: "BODY", Text: "Hi {{1}}"},
-			{Type: "FOOTER", Text: "Libredesk"},
+			{Type: "FOOTER", Text: "AnthraxConnect"},
 			{Type: "BUTTONS", Buttons: []whatsapp.TemplateButton{{Type: "URL", Text: "Track", URL: "https://x.test/{{1}}"}}},
 		},
 		RejectedReason: "NONE",
@@ -273,7 +273,7 @@ func TestMetaToRow(t *testing.T) {
 	if row.HeaderType.String != "TEXT" || row.HeaderContent.String != "Order {{1}}" {
 		t.Fatalf("unexpected header: %+v", row)
 	}
-	if row.BodyContent != "Hi {{1}}" || row.FooterContent.String != "Libredesk" {
+	if row.BodyContent != "Hi {{1}}" || row.FooterContent.String != "AnthraxConnect" {
 		t.Fatalf("unexpected body/footer: %+v", row)
 	}
 	// Meta sends "NONE" when nothing is wrong, which would read as a real rejection reason.
@@ -341,7 +341,7 @@ func TestParseSampleValues(t *testing.T) {
 }
 
 func TestCSATTemplateName(t *testing.T) {
-	if got := models.CSATTemplateName(15); got != "libredesk_csat_15" {
+	if got := models.CSATTemplateName(15); got != "anthraxconnect_csat_15" {
 		t.Fatalf("unexpected reserved name %q", got)
 	}
 	if !strings.HasPrefix(models.CSATTemplateName(15), models.CSATTemplateNamePrefix) {

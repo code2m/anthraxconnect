@@ -12,7 +12,7 @@ import (
 )
 
 // Reserved per-inbox CSAT template, auto-provisioned and hidden from the agent picker.
-const CSATTemplateNamePrefix = "libredesk_csat_"
+const CSATTemplateNamePrefix = "anthraxconnect_csat_"
 
 // Status values mirror Meta's template lifecycle.
 const (
@@ -33,7 +33,7 @@ const (
 	CategoryAuthentication = "AUTHENTICATION"
 )
 
-// Template mirrors Meta's record plus libredesk-side scoping (inbox_id) and submission state.
+// Template mirrors Meta's record plus anthraxconnect-side scoping (inbox_id) and submission state.
 type Template struct {
 	ID              int             `db:"id" json:"id"`
 	CreatedAt       time.Time       `db:"created_at" json:"created_at"`

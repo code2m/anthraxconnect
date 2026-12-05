@@ -166,8 +166,8 @@ const appSettingsStore = useAppSettingsStore()
 const isDemoBuild = import.meta.env.VITE_DEMO_BUILD === 'true'
 
 const demoCredentials = {
-  email: 'demo@libredesk.io',
-  password: 'demo@libredesk.io'
+  email: 'demo@example.com',
+  password: 'demo@example.com'
 }
 
 const oidcErrorKeys = {

@@ -3,9 +3,9 @@ package automation
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/automation/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/automation/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/zerodha/logf"

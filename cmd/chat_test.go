@@ -7,8 +7,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
 	"github.com/alicebob/miniredis/v2"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
 	"github.com/redis/go-redis/v9"
 	"github.com/zerodha/logf"
 )

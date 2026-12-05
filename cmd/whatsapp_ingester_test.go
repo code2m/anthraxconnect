@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
 	"github.com/alicebob/miniredis/v2"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
 	"github.com/redis/go-redis/v9"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"

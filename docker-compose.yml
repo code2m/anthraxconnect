@@ -3,41 +3,41 @@ services:
   app:
     image: anthraxconnect:local
     build: .
-    container_name: libredesk_app
+    container_name: anthraxconnect_app
     restart: unless-stopped
     ports:
       - "9000:9000"
     environment:
       # If the password is set during first docker-compose up, the system user password will be set to this value.
-      # You can always set system user password later by running `docker exec -it libredesk_app ./libredesk --set-system-user-password`.
-      LIBREDESK_SYSTEM_USER_PASSWORD: ${LIBREDESK_SYSTEM_USER_PASSWORD:-}
+      # You can always set system user password later by running `docker exec -it anthraxconnect_app ./anthraxconnect --set-system-user-password`.
+      ANTHRAXCONNECT_SYSTEM_USER_PASSWORD: ${ANTHRAXCONNECT_SYSTEM_USER_PASSWORD:-}
     networks:
-      - libredesk
+      - anthraxconnect
     depends_on:
       - db
       - redis
     volumes:
-      - ./uploads:/libredesk/uploads:rw 
-      - ./config.toml:/libredesk/config.toml
-    command: [sh, -c, "./libredesk --install --idempotent-install --yes --config /libredesk/config.toml && ./libredesk --upgrade --yes --config /libredesk/config.toml && ./libredesk --config /libredesk/config.toml"]
+      - ./uploads:/anthraxconnect/uploads:rw 
+      - ./config.toml:/anthraxconnect/config.toml
+    command: [sh, -c, "./anthraxconnect --install --idempotent-install --yes --config /anthraxconnect/config.toml && ./anthraxconnect --upgrade --yes --config /anthraxconnect/config.toml && ./anthraxconnect --config /anthraxconnect/config.toml"]
 
   # PostgreSQL database
   db:
     image: postgres:17-alpine
-    container_name: libredesk_db
+    container_name: anthraxconnect_db
     restart: unless-stopped
     networks:
-      - libredesk
+      - anthraxconnect
     ports:
       # Only bind on the local interface. To connect to Postgres externally, change this to 0.0.0.0
       - "127.0.0.1:5432:5432"
     environment:
-      # Set these environment variables to configure the database, defaults to libredesk.
-      POSTGRES_USER: ${POSTGRES_USER:-libredesk}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-libredesk} 
-      POSTGRES_DB: ${POSTGRES_DB:-libredesk}
+      # Set these environment variables to configure the database, defaults to anthraxconnect.
+      POSTGRES_USER: ${POSTGRES_USER:-anthraxconnect}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-anthraxconnect}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-libredesk} -d ${POSTGRES_DB:-libredesk}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-anthraxconnect} -d ${POSTGRES_DB:-anthraxconnect}"]
       interval: 10s
       timeout: 5s
       retries: 6
@@ -47,18 +47,18 @@ services:
   # Redis
   redis:
     image: redis:7-alpine
-    container_name: libredesk_redis
+    container_name: anthraxconnect_redis
     restart: unless-stopped
     ports:
       # Only bind on the local interface.
       - "127.0.0.1:6379:6379"
     networks:
-      - libredesk
+      - anthraxconnect
     volumes:
       - redis-data:/data
 
 networks:
-  libredesk:
+  anthraxconnect:
 
 volumes:
   postgres-data:

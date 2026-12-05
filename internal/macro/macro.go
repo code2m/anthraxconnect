@@ -6,9 +6,9 @@ import (
 	"embed"
 	"encoding/json"
 
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/macro/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/macro/models"
 	"github.com/jmoiron/sqlx"
 	"github.com/knadh/go-i18n"
 	"github.com/lib/pq"

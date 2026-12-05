@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
 	"github.com/zerodha/logf"
 )
 
@@ -30,7 +30,7 @@ func TestConfigAccount(t *testing.T) {
 	if acc.PhoneNumberID != "PN1" || acc.WABAID != "WABA1" || acc.AccessToken != "TOKEN" || acc.AppSecret != "SECRET" || acc.APIVersion != "v26.0" {
 		t.Fatalf("unexpected account: %+v", acc)
 	}
-	// The CSAT fields are libredesk-side and must not leak into Meta calls.
+	// The CSAT fields are anthraxconnect-side and must not leak into Meta calls.
 	if acc.Version() != "v26.0" {
 		t.Fatalf("unexpected version %q", acc.Version())
 	}

@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strconv"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/custom_attribute/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
+	cmodels "github.com/code2m/anthraxconnect/internal/custom_attribute/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

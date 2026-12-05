@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/notification/channels"
-	"github.com/abhinavxd/libredesk/internal/notification/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/notification/channels"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
 )

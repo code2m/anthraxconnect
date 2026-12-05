@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
 	"github.com/volatiletech/null/v9"
 )
 

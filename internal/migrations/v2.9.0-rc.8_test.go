@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
 )

@@ -6,7 +6,7 @@ import (
 	"net/mail"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/inbox/models"
 )
 
 var (

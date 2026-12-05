@@ -171,7 +171,7 @@
   "admin.inbox.livechat.homeScreen.fadeBackground": "背景のフェード",
   "admin.inbox.livechat.homeScreen.fadeBackground.description": "ヘッダーの背景を下のコンテンツエリアにブレンドする",
   "admin.inbox.livechat.homeScreen.headerTextColor.description": "ホーム画面の挨拶と紹介テキストの色",
-  "admin.inbox.livechat.installation.identity.addJwt": "署名済みJWTをLibredeskSettingsに追加してください：",
+  "admin.inbox.livechat.installation.identity.addJwt": "署名済みJWTをAnthraxConnectSettingsに追加してください：",
   "admin.inbox.livechat.installation.identity.description": "ログイン済みユーザーを検証し、会話が実際のアカウントに紐づけられ、他のユーザーになりすますことができないようにします。",
   "admin.inbox.livechat.installation.identity.howItWorks": "サーバーでユーザー情報を含む署名済みJWTを生成します。セキュリティタブのシークレットキーを使用し、HS256アルゴリズムで署名してください。",
   "admin.inbox.livechat.installation.identity.secretWarning": "シークレットキーをクライアント側のコードに公開しないでください。JWTは必ずサーバー側で生成してください。",

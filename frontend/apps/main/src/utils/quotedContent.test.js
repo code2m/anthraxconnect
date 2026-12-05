@@ -63,7 +63,7 @@ describe('containsQuoteMarkers', () => {
     const html = `<div class="elementToProof">Quoted reply!</div>
       <div id="appendonsend"></div>
       <hr style="display:inline-block;width:98%" tabindex="-1">
-      <div id="divRplyFwdMsg" dir="ltr"><font face="Calibri, sans-serif">From: Libredesk
+      <div id="divRplyFwdMsg" dir="ltr"><font face="Calibri, sans-serif">From: AnthraxConnect
       Sent: 17 May 2026 18:12</font></div>
       <div>Original message body</div>`
     expect(containsQuoteMarkers(html)).toBe(true)

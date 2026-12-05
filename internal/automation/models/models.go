@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	authzModels "github.com/abhinavxd/libredesk/internal/authz/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
+	authzModels "github.com/code2m/anthraxconnect/internal/authz/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
 	"github.com/lib/pq"
 )
 

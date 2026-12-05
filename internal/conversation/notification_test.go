@@ -10,15 +10,15 @@ import (
 	"testing"
 	"time"
 
-	authzmodels "github.com/abhinavxd/libredesk/internal/authz/models"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	notifier "github.com/abhinavxd/libredesk/internal/notification"
-	nchannels "github.com/abhinavxd/libredesk/internal/notification/channels"
-	nmodels "github.com/abhinavxd/libredesk/internal/notification/models"
-	"github.com/abhinavxd/libredesk/internal/template"
-	"github.com/abhinavxd/libredesk/internal/testutil"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	authzmodels "github.com/code2m/anthraxconnect/internal/authz/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	notifier "github.com/code2m/anthraxconnect/internal/notification"
+	nchannels "github.com/code2m/anthraxconnect/internal/notification/channels"
+	nmodels "github.com/code2m/anthraxconnect/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/template"
+	"github.com/code2m/anthraxconnect/internal/testutil"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/jmoiron/sqlx"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
@@ -130,8 +130,7 @@ func TestAutomationNotifyUsesSystemLayout(t *testing.T) {
 				htmltemplate.HTMLEscapeString(message),
 				"<!doctype html>",
 				"</html>",
-				"support.example.com/images/logo.png",
-				"Powered by",
+				"support.example.com/images/logo-black.png",
 				"support.example.com/inboxes/all/conversation/conversation-a",
 			} {
 				if !strings.Contains(email.Content, want) {

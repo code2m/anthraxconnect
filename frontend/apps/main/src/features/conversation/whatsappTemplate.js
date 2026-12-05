@@ -14,7 +14,7 @@ export const supportsWhatsAppTemplateContent = (template) =>
   )
 
 export const canEditWhatsAppTemplate = (template) =>
-  !template.name.startsWith('libredesk_csat_') &&
+  !template.name.startsWith('anthraxconnect_csat_') &&
   supportsWhatsAppTemplateContent(template) &&
   (template.buttons || []).length <= 3 &&
   ['APPROVED', 'REJECTED', 'PAUSED'].includes(template.status)

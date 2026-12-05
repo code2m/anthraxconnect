@@ -7,9 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/abhinavxd/libredesk/internal/notification/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/jmoiron/sqlx"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"

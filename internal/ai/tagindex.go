@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
 )
 
 // reconcileTags embeds tags missing from the index, re-embeds renamed ones and drops the vectors of deleted tags.

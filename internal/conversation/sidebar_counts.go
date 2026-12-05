@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	authzModels "github.com/abhinavxd/libredesk/internal/authz/models"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	vmodels "github.com/abhinavxd/libredesk/internal/view/models"
+	authzModels "github.com/code2m/anthraxconnect/internal/authz/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	vmodels "github.com/code2m/anthraxconnect/internal/view/models"
 )
 
 const sidebarCountsViewBatchSize = 50

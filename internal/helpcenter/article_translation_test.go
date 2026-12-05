@@ -3,9 +3,9 @@ package helpcenter
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/zerodha/logf"
 )
 

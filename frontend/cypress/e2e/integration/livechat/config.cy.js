@@ -64,21 +64,6 @@ describe('Live chat widget config applied end to end', () => {
     })
   })
 
-  it('hides the powered-by link when show_powered_by is false', () => {
-    cy.createLivechatInbox(withStart({ show_powered_by: true })).then((inbox) => {
-      cy.openWidget(inbox)
-      cy.widgetBody().contains(startText).click()
-      cy.widgetBody().find('a[href="https://libredesk.io/"]').should('exist')
-    })
-
-    cy.createLivechatInbox(withStart({ show_powered_by: false })).then((inbox) => {
-      cy.openWidget(inbox)
-      cy.widgetBody().contains(startText).click()
-      cy.widgetBody().find('textarea').should('be.visible')
-      cy.widgetBody().find('a[href="https://libredesk.io/"]').should('not.exist')
-    })
-  })
-
   it('toggles the emoji and file upload actions from features', () => {
     cy.createLivechatInbox(withStart({ features: { emoji: true, file_upload: true } })).then((inbox) => {
       cy.openWidget(inbox)

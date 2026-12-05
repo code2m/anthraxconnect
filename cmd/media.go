@@ -13,12 +13,12 @@ import (
 
 	"slices"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/image"
-	mmodels "github.com/abhinavxd/libredesk/internal/media/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/image"
+	mmodels "github.com/code2m/anthraxconnect/internal/media/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/google/uuid"
 	"github.com/valyala/fasthttp"
 	"github.com/volatiletech/null/v9"

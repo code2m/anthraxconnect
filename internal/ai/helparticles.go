@@ -3,7 +3,7 @@ package ai
 import (
 	"database/sql"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
 )
 
 // helpArticleSource indexes published, AI-enabled help center articles.

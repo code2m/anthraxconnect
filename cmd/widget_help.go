@@ -4,10 +4,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/zerodha/fastglue"
 )
 

@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/ai"
-	"github.com/abhinavxd/libredesk/internal/conversation"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/setting"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/ai"
+	"github.com/code2m/anthraxconnect/internal/conversation"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/setting"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
 )

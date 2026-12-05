@@ -5,9 +5,9 @@ import (
 	"strings"
 	"sync"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/ws"
-	wsmodels "github.com/abhinavxd/libredesk/internal/ws/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/ws"
+	wsmodels "github.com/code2m/anthraxconnect/internal/ws/models"
 	"github.com/fasthttp/websocket"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
 	"github.com/zerodha/logf"
 )
 

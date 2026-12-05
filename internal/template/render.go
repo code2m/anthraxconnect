@@ -8,8 +8,8 @@ import (
 	"text/template"
 	"text/template/parse"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/valyala/fasthttp"
 )
 
@@ -76,14 +76,14 @@ func (m *Manager) RenderEmailWithTemplate(data any, content string) (string, err
 	// The reply is already rendered and can hold contact-supplied text, so it is inserted as a value and never parsed as a template.
 	contentCount := 0
 	contentFuncs := template.FuncMap{
-		"_libredeskTrackContent": func() string {
+		"_anthraxconnectTrackContent": func() string {
 			contentCount++
 			return ""
 		},
-		"_libredeskReplyContent": func() string { return content },
+		"_anthraxconnectReplyContent": func() string { return content },
 	}
 	baseTemplate.Funcs(contentFuncs)
-	contentTemplate, err := template.New(TmplContent).Funcs(m.funcMap).Funcs(contentFuncs).Parse(`{{_libredeskTrackContent}}{{_libredeskReplyContent}}`)
+	contentTemplate, err := template.New(TmplContent).Funcs(m.funcMap).Funcs(contentFuncs).Parse(`{{_anthraxconnectTrackContent}}{{_anthraxconnectReplyContent}}`)
 	if err != nil {
 		return "", fmt.Errorf("parsing content template: %w", err)
 	}

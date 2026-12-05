@@ -93,12 +93,12 @@ http.interceptors.request.use((request) => {
     }
 
     if (inboxId) {
-      request.headers['X-Libredesk-Inbox-ID'] = inboxId.toString()
+      request.headers['X-AnthraxConnect-Inbox-ID'] = inboxId.toString()
     }
 
     const visitorTokenForMerge = getVisitorTokenForMerge()
     if (visitorTokenForMerge) {
-      request.headers['X-Libredesk-Visitor-Token'] = visitorTokenForMerge
+      request.headers['X-AnthraxConnect-Visitor-Token'] = visitorTokenForMerge
     }
   }
 
@@ -107,7 +107,7 @@ http.interceptors.request.use((request) => {
 
 http.interceptors.response.use(
   (response) => {
-    if (response.headers['x-libredesk-clear-visitor']) {
+    if (response.headers['x-anthraxconnect-clear-visitor']) {
       clearVisitorToken()
     }
     return response

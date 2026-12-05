@@ -3,9 +3,9 @@ package main
 import (
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	vmodels "github.com/abhinavxd/libredesk/internal/view/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	vmodels "github.com/code2m/anthraxconnect/internal/view/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

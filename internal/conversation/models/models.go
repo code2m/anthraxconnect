@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	mmodels "github.com/abhinavxd/libredesk/internal/media/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	mmodels "github.com/code2m/anthraxconnect/internal/media/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/lib/pq"
 	"github.com/volatiletech/null/v9"
 )

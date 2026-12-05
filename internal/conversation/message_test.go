@@ -10,12 +10,12 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
 )
@@ -149,7 +149,7 @@ func TestImgSrcUploadsPattern(t *testing.T) {
 		},
 		{
 			name:      "absolute_url",
-			body:      `<img src="https://libredesk.example.com/uploads/` + testUUID + `">`,
+			body:      `<img src="https://anthraxconnect.example.com/uploads/` + testUUID + `">`,
 			wantCount: 1,
 			wantUUIDs: []string{testUUID},
 		},
@@ -353,13 +353,13 @@ func TestImgSrcUploadsPattern(t *testing.T) {
 		},
 		{
 			name:      "fs_store_signed_url",
-			body:      `<img src="https://libredesk.example.com/uploads/` + testUUID + `?sig=deadbeefcafe&exp=1768435200">`,
+			body:      `<img src="https://anthraxconnect.example.com/uploads/` + testUUID + `?sig=deadbeefcafe&exp=1768435200">`,
 			wantCount: 1,
 			wantUUIDs: []string{testUUID},
 		},
 		{
 			name:      "fs_store_signed_url_html_entity",
-			body:      `<img src="https://libredesk.example.com/uploads/` + testUUID + `?sig=deadbeefcafe&amp;exp=1768435200">`,
+			body:      `<img src="https://anthraxconnect.example.com/uploads/` + testUUID + `?sig=deadbeefcafe&amp;exp=1768435200">`,
 			wantCount: 1,
 			wantUUIDs: []string{testUUID},
 		},
@@ -502,7 +502,7 @@ func TestExtractInlineImageUUIDs(t *testing.T) {
 		},
 		{
 			name: "fs_store_signed_url_extracts",
-			body: `<img src="https://libredesk.example.com/uploads/` + testUUID + `?sig=deadbeef&amp;exp=1768435200">`,
+			body: `<img src="https://anthraxconnect.example.com/uploads/` + testUUID + `?sig=deadbeef&amp;exp=1768435200">`,
 			want: []string{testUUID},
 		},
 	}

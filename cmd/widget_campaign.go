@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	bhmodels "github.com/abhinavxd/libredesk/internal/business_hours/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat/proactive"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	bhmodels "github.com/code2m/anthraxconnect/internal/business_hours/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat/proactive"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/google/uuid"
 	"github.com/zerodha/fastglue"
 )

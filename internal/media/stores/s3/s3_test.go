@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/media/models"
+	"github.com/code2m/anthraxconnect/internal/media/models"
 	"github.com/google/uuid"
 )
 

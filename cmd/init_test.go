@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
 	"github.com/knadh/koanf/v2"
 )
 

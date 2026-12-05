@@ -17,10 +17,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/emersion/go-imap/v2"
 	"github.com/emersion/go-imap/v2/imapclient"
 	"github.com/emersion/go-imap/v2/imapserver"
@@ -83,7 +83,7 @@ func TestAliasVerificationRetriesAfterFailure(t *testing.T) {
 	t.Cleanup(func() { client.Close() })
 	raw := "From: billing@example.com\r\nTo: support@example.com\r\n" +
 		headerAliasVerification + ": test-token\r\n" +
-		headerLibredeskLoopPrevention + ": inbox-uuid\r\n\r\nverification"
+		headerAnthraxConnectLoopPrevention + ": inbox-uuid\r\n\r\nverification"
 	appendCmd := client.Append("INBOX", int64(len(raw)), nil /* options */)
 	_, err = io.WriteString(appendCmd, raw)
 	require.NoError(t, err)
@@ -143,7 +143,7 @@ func TestMailboxCheckExpiresAliasVerificationsAfterCompletingFoundOnes(t *testin
 	require.NoError(t, client.Login("test", "secret").Wait())
 	raw := "From: billing@example.com\r\nTo: support@example.com\r\n" +
 		headerAliasVerification + ": test-token\r\n" +
-		headerLibredeskLoopPrevention + ": inbox-uuid\r\n\r\nverification"
+		headerAnthraxConnectLoopPrevention + ": inbox-uuid\r\n\r\nverification"
 	appendCmd := client.Append("INBOX", int64(len(raw)), nil /* options */)
 	_, err = io.WriteString(appendCmd, raw)
 	require.NoError(t, err)
@@ -452,7 +452,7 @@ func TestResolveInboxAddress(t *testing.T) {
 func TestLoopMessageIdentity(t *testing.T) {
 	e := &Email{uuid: "550e8400-e29b-41d4-a716-446655440000", receiveAddresses: map[string]struct{}{"support@example.com": {}, "billing@example.com": {}}}
 	for _, identity := range []string{e.uuid, "support@example.com", "BILLING@example.com"} {
-		raw := headerLibredeskLoopPrevention + ": " + identity + "\r\n\r\nbody"
+		raw := headerAnthraxConnectLoopPrevention + ": " + identity + "\r\n\r\nbody"
 		envelope, err := enmime.ReadEnvelope(strings.NewReader(raw))
 		if err != nil {
 			t.Fatal(err)
@@ -1346,7 +1346,7 @@ func TestSearchMessagesExcludesDeletedAndOldMessages(t *testing.T) {
 			} {
 				raw := "From: billing@example.com\r\nTo: support@example.com\r\n" +
 					headerAliasVerification + ": " + message.token + "\r\n" +
-					headerLibredeskLoopPrevention + ": inbox-uuid\r\n\r\nverification"
+					headerAnthraxConnectLoopPrevention + ": inbox-uuid\r\n\r\nverification"
 				cmd := client.Append("INBOX", int64(len(raw)), &imap.AppendOptions{Flags: message.flags, Time: message.date})
 				_, err := io.WriteString(cmd, raw)
 				require.NoError(t, err)

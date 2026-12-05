@@ -6,7 +6,7 @@ const schema = createFormSchema(mockT)
 
 const validForm = {
     name: 'Ops hook',
-    url: 'https://hooks.example.com/libredesk',
+    url: 'https://hooks.example.com/anthraxconnect',
     events: ['conversation.created']
 }
 

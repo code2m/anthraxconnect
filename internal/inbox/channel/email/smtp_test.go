@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/jhillyerd/enmime/v2"
 	"github.com/stretchr/testify/require"
 	"github.com/zerodha/logf"

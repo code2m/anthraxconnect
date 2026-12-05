@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import api from '@widget/api/index.js'
 
-const EXPAND_KEY = 'libredesk-help-expand'
+const EXPAND_KEY = 'anthraxconnect-help-expand'
 const readExpandArticles = () => {
   try { return localStorage.getItem(EXPAND_KEY) !== 'false' } catch { return true }
 }

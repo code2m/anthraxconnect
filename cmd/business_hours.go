@@ -3,9 +3,9 @@ package main
 import (
 	"strconv"
 
-	businessHours "github.com/abhinavxd/libredesk/internal/business_hours"
-	models "github.com/abhinavxd/libredesk/internal/business_hours/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
+	businessHours "github.com/code2m/anthraxconnect/internal/business_hours"
+	models "github.com/code2m/anthraxconnect/internal/business_hours/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

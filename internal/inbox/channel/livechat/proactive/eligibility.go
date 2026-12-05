@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	amodels "github.com/abhinavxd/libredesk/internal/automation/models"
+	amodels "github.com/code2m/anthraxconnect/internal/automation/models"
 	"github.com/google/uuid"
 )
 

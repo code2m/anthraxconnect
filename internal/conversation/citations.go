@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
 	nethtml "golang.org/x/net/html"
 )
 

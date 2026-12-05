@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 )
 
 // providerLogos holds known provider logos.

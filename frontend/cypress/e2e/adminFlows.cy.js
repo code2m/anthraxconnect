@@ -181,7 +181,7 @@ describe('Recovering a stale route after deployment', () => {
     cy.contains('button', 'New webhook').should('be.visible')
     cy.window().should((win) => {
       expect(loads).to.eq(2)
-      expect(win.sessionStorage.getItem('libredesk:preload-reload')).to.eq(null)
+      expect(win.sessionStorage.getItem('anthraxconnect:preload-reload')).to.eq(null)
     })
   })
 })

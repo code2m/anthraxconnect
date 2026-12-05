@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/abhinavxd/libredesk/internal/crypto"
+	"github.com/code2m/anthraxconnect/internal/crypto"
 )
 
 func main() {

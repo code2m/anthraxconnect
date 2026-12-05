@@ -1,4 +1,4 @@
-// Package user managers all users in libredesk - agents and contacts.
+// Package user managers all users in anthraxconnect - agents and contacts.
 package user
 
 import (
@@ -20,11 +20,11 @@ import (
 
 	"log"
 
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	rmodels "github.com/abhinavxd/libredesk/internal/role/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	rmodels "github.com/code2m/anthraxconnect/internal/role/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/jmoiron/sqlx"
 	"github.com/knadh/go-i18n"
 	"github.com/lib/pq"
@@ -574,7 +574,7 @@ func CreateSystemUser(ctx context.Context, password string, db *sqlx.DB) error {
 	if err != nil {
 		return fmt.Errorf("failed to create system user: %v", err)
 	}
-	log.Print("system user created successfully. Use command 'libredesk --set-system-user-password' to set the password and login with email 'System'.")
+	log.Print("system user created successfully. Use command 'anthraxconnect --set-system-user-password' to set the password and login with email 'System'.")
 	return nil
 }
 

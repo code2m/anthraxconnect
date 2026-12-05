@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/search/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/search/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx"
 	"github.com/zerodha/logf"
 )

@@ -1,4 +1,4 @@
-module github.com/abhinavxd/libredesk
+module github.com/code2m/anthraxconnect
 
 go 1.27.3
 

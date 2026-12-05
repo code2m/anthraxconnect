@@ -14,12 +14,12 @@ const (
 	apiKeyHeader = "X-Api-Key"
 	apiKey       = "test-secret-token"
 
-	contactIDHeader       = "X-Libredesk-Contact-External-Id"
-	contactEmailHeader    = "X-Libredesk-Contact-Email"
-	contactVerifiedHeader = "X-Libredesk-Contact-Verified"
+	contactIDHeader       = "X-AnthraxConnect-Contact-External-Id"
+	contactEmailHeader    = "X-AnthraxConnect-Contact-Email"
+	contactVerifiedHeader = "X-AnthraxConnect-Contact-Verified"
 )
 
-// users maps the contact's external user id (as set on the libredesk contact)
+// users maps the contact's external user id (as set on the anthraxconnect contact)
 // to their account data. Edit this to match your test contacts.
 var users = map[string]User{
 	"USR1001": {
@@ -87,7 +87,7 @@ func handleBalance(w http.ResponseWriter, r *http.Request, u User) {
 
 // withUser validates the auth header and the verified flag, resolves the contact's
 // external id to a user, and cross-checks the contact email against the mapped account.
-// Identity is read only from the headers libredesk injects, never from the model's args.
+// Identity is read only from the headers anthraxconnect injects, never from the model's args.
 func withUser(next func(http.ResponseWriter, *http.Request, User)) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id := r.Header.Get(contactIDHeader)

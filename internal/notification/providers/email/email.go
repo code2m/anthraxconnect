@@ -5,10 +5,10 @@ import (
 	"net/textproto"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/email"
-	"github.com/abhinavxd/libredesk/internal/inbox/models"
-	notifier "github.com/abhinavxd/libredesk/internal/notification"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/email"
+	"github.com/code2m/anthraxconnect/internal/inbox/models"
+	notifier "github.com/code2m/anthraxconnect/internal/notification"
 	"github.com/knadh/smtppool/v2"
 	"github.com/zerodha/logf"
 )

@@ -3,9 +3,9 @@ package conversation
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
 )

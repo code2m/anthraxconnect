@@ -3,10 +3,10 @@ package main
 import (
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	notifier "github.com/abhinavxd/libredesk/internal/notification"
-	nmodels "github.com/abhinavxd/libredesk/internal/notification/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	notifier "github.com/code2m/anthraxconnect/internal/notification"
+	nmodels "github.com/code2m/anthraxconnect/internal/notification/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

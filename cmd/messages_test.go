@@ -3,10 +3,10 @@ package main
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	authzmodels "github.com/abhinavxd/libredesk/internal/authz/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	authzmodels "github.com/code2m/anthraxconnect/internal/authz/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/lib/pq"
 )
 

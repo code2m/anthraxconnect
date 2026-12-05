@@ -3,11 +3,11 @@ package main
 import (
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/httputil"
-	"github.com/abhinavxd/libredesk/internal/role"
-	"github.com/abhinavxd/libredesk/internal/role/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/httputil"
+	"github.com/code2m/anthraxconnect/internal/role"
+	"github.com/code2m/anthraxconnect/internal/role/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

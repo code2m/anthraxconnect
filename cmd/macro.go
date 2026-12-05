@@ -5,10 +5,10 @@ import (
 	"slices"
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	autoModels "github.com/abhinavxd/libredesk/internal/automation/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/macro/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	autoModels "github.com/code2m/anthraxconnect/internal/automation/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/macro/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

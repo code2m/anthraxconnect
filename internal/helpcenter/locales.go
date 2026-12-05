@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/helpcenter/models"
 )
 
 // supportedLocales are the locale codes a help center may be authored in, keyed to their English name.

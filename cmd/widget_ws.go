@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/httputil"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/httputil"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/fasthttp/websocket"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"

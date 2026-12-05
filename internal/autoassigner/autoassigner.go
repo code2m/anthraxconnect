@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/conversation"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	tmodels "github.com/abhinavxd/libredesk/internal/team/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/conversation"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	tmodels "github.com/code2m/anthraxconnect/internal/team/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/mr-karan/balance"
 	"github.com/zerodha/logf"
 )

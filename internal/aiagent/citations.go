@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	aimodels "github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	aimodels "github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"golang.org/x/net/html"
 )
 

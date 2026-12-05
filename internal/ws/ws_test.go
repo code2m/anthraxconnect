@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/ws/models"
+	"github.com/code2m/anthraxconnect/internal/ws/models"
 	"github.com/zerodha/logf"
 )
 

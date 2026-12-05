@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	bh "github.com/abhinavxd/libredesk/internal/business_hours"
-	bhmodels "github.com/abhinavxd/libredesk/internal/business_hours/models"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat/proactive"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	bh "github.com/code2m/anthraxconnect/internal/business_hours"
+	bhmodels "github.com/code2m/anthraxconnect/internal/business_hours/models"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat/proactive"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx/types"
 	"github.com/volatiletech/null/v9"
 )

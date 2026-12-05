@@ -1,4 +1,4 @@
-// Package testutil provides a Postgres test harness for integration tests: start one with `make test-db` or set LIBREDESK_TEST_DB_DSN, else tests skip.
+// Package testutil provides a Postgres test harness for integration tests: start one with `make test-db` or set ANTHRAXCONNECT_TEST_DB_DSN, else tests skip.
 package testutil
 
 import (
@@ -16,11 +16,11 @@ import (
 )
 
 const (
-	dbDSNEnv     = "LIBREDESK_TEST_DB_DSN"
-	dbDefaultDSN = "postgres://libredesk:libredesk@127.0.0.1:5433/libredesk?sslmode=disable&connect_timeout=3"
+	dbDSNEnv     = "ANTHRAXCONNECT_TEST_DB_DSN"
+	dbDefaultDSN = "postgres://anthraxconnect:anthraxconnect@127.0.0.1:5433/anthraxconnect?sslmode=disable&connect_timeout=3"
 )
 
-// NewDB provisions a fresh database named libredesk_test_<name> with schema.sql applied, skipping the test if Postgres is unreachable.
+// NewDB provisions a fresh database named anthraxconnect_test_<name> with schema.sql applied, skipping the test if Postgres is unreachable.
 func NewDB(t *testing.T, name string) *sqlx.DB {
 	t.Helper()
 
@@ -34,10 +34,13 @@ func NewDB(t *testing.T, name string) *sqlx.DB {
 	}
 	defer admin.Close()
 
-	dbName := "libredesk_test_" + name
+	dbName := "anthraxconnect_test_" + name
 	admin.MustExec(`SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1`, dbName)
 	admin.MustExec(fmt.Sprintf(`DROP DATABASE IF EXISTS %s`, dbName))
 	admin.MustExec(fmt.Sprintf(`CREATE DATABASE %s`, dbName))
+	// Keep tests independent of the host PostgreSQL default, which may be a
+	// non-UTC timezone and would shift date-only filter boundaries.
+	admin.MustExec(fmt.Sprintf(`ALTER DATABASE %s SET timezone TO 'UTC'`, dbName))
 
 	u, err := url.Parse(dsn)
 	if err != nil {

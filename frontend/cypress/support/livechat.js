@@ -63,7 +63,7 @@ Cypress.Commands.add('widgetInit', (inboxUuid, body = {}, options = {}) =>
     .request({
       method: 'POST',
       url: '/api/v1/widget/chat/conversations/init',
-      headers: { 'X-Libredesk-Inbox-ID': inboxUuid, ...(options.headers || {}) },
+      headers: { 'X-AnthraxConnect-Inbox-ID': inboxUuid, ...(options.headers || {}) },
       body: { message: body.message || `Visitor hello ${Date.now()}`, ...body },
       failOnStatusCode: options.failOnStatusCode !== false
     })
@@ -86,7 +86,7 @@ Cypress.Commands.add('widgetApi', (method, path, sessionToken, inboxUuid, body, 
     body,
     failOnStatusCode: options.failOnStatusCode !== false,
     headers: {
-      'X-Libredesk-Inbox-ID': inboxUuid,
+      'X-AnthraxConnect-Inbox-ID': inboxUuid,
       ...(sessionToken ? { Authorization: `Bearer ${sessionToken}` } : {}),
       ...(options.headers || {})
     }
@@ -177,7 +177,7 @@ Cypress.Commands.add('visitWidgetHost', (inboxUuid, { secret = null, jwtPayload 
 window.__widgetMessages = []
 window.addEventListener('message', function (e) {
   if (!e.source || e.source === window) return
-  var lc = window.Libredesk
+  var lc = window.AnthraxConnect
   var fromIframe = !!(lc && lc.iframe && e.source === lc.iframe.contentWindow)
   window.__widgetMessages.push(((e.data || {}).type || '?') + ':' + fromIframe)
 })
@@ -207,7 +207,7 @@ async function signJWT (payload, secret) {
     cfg.userJWT = await signJWT(payload, secret)
     window.__widgetJWT = cfg.userJWT
   }
-  window.LibredeskSettings = cfg
+  window.AnthraxConnectSettings = cfg
   const s = document.createElement('script')
   s.src = '/widget.js'
   document.body.appendChild(s)
@@ -220,7 +220,7 @@ async function signJWT (payload, secret) {
     body: html
   }).as('embedHost')
   cy.visit(embedHostPath)
-  return cy.window({ timeout: 20000 }).its('Libredesk.toggleButton', { timeout: 20000 })
+  return cy.window({ timeout: 20000 }).its('AnthraxConnect.toggleButton', { timeout: 20000 })
 })
 
 // Emulation.setEmulatedMedia reaches the widget iframe too, which stubbing window.matchMedia cannot.
@@ -235,11 +235,11 @@ Cypress.Commands.add('setColorScheme', (value) =>
 )
 
 Cypress.Commands.add('widgetLauncher', () =>
-  cy.window().its('Libredesk.toggleButton').then((el) => cy.wrap(el, { log: false }))
+  cy.window().its('AnthraxConnect.toggleButton').then((el) => cy.wrap(el, { log: false }))
 )
 
 Cypress.Commands.add('widgetWrapperSide', () =>
-  cy.window().its('Libredesk.widgetButtonWrapper').then((el) => {
+  cy.window().its('AnthraxConnect.widgetButtonWrapper').then((el) => {
     const s = el.ownerDocument.defaultView.getComputedStyle(el)
     return { left: s.left, right: s.right, bottom: s.bottom }
   })
@@ -334,7 +334,7 @@ Cypress.Commands.add('setDefaultBusinessHours', (businessHoursId) =>
 Cypress.Commands.add('waitForWidgetCookie', (inbox, type = 'session', timeout = 20000) =>
   cy.wrap(null, { timeout, log: false }).should(() => {
     const doc = cy.state('window').document
-    expect(doc.cookie, `libredesk-${type} cookie`).to.include(`libredesk-${type}-${inbox.uuid}=`)
+    expect(doc.cookie, `anthraxconnect-${type} cookie`).to.include(`anthraxconnect-${type}-${inbox.uuid}=`)
   })
 )
 

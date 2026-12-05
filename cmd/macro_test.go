@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/macro/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/macro/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 )
 
 // Both list endpoints marshal these structs directly, their JSON shape is the API contract.

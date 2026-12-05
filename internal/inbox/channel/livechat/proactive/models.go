@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"time"
 
-	amodels "github.com/abhinavxd/libredesk/internal/automation/models"
+	amodels "github.com/code2m/anthraxconnect/internal/automation/models"
 )
 
 type Campaign struct {

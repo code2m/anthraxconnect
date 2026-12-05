@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	oidcmodels "github.com/abhinavxd/libredesk/internal/oidc/models"
+	oidcmodels "github.com/code2m/anthraxconnect/internal/oidc/models"
 	"github.com/knadh/koanf/v2"
 )
 
@@ -55,13 +55,13 @@ func TestClientIPHeaderConfig(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Setenv("RAILWAY_ENVIRONMENT_ID", tt.railway)
-			t.Setenv("LIBREDESK_APP__SERVER__CLIENT_IP_HEADER", tt.override)
+			t.Setenv("ANTHRAXCONNECT_APP__SERVER__CLIENT_IP_HEADER", tt.override)
 			config := koanf.New(".")
 			if err := config.Set("app.server.client_ip_header", tt.configured); err != nil {
 				t.Fatal(err)
 			}
 			if tt.override == "" {
-				if err := os.Unsetenv("LIBREDESK_APP__SERVER__CLIENT_IP_HEADER"); err != nil {
+				if err := os.Unsetenv("ANTHRAXCONNECT_APP__SERVER__CLIENT_IP_HEADER"); err != nil {
 					t.Fatal(err)
 				}
 			}

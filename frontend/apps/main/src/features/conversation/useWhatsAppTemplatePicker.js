@@ -10,7 +10,7 @@ import {
   supportsWhatsAppTemplateContent
 } from './whatsappTemplate.js'
 
-const RESERVED_NAME_PREFIX = 'libredesk_csat_'
+const RESERVED_NAME_PREFIX = 'anthraxconnect_csat_'
 
 export function useWhatsAppTemplatePicker() {
   const { t } = useI18n()

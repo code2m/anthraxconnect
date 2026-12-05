@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strconv"
 
-	amodels "github.com/abhinavxd/libredesk/internal/aiagent/models"
-	authmodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
+	amodels "github.com/code2m/anthraxconnect/internal/aiagent/models"
+	authmodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

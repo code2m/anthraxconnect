@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/httputil"
+	"github.com/code2m/anthraxconnect/internal/httputil"
 	"github.com/redis/go-redis/v9"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/logf"

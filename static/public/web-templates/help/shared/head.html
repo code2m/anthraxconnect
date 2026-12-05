@@ -7,7 +7,7 @@
     {{ if .Data.HelpCenter.FollowSystemTheme }}<script data-cfasync="false">
     (function () {
         try {
-            var saved = localStorage.getItem('libredesk-hc-theme');
+            var saved = localStorage.getItem('anthraxconnect-hc-theme');
             if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('hc-dark');
             }

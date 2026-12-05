@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/abhinavxd/libredesk/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/envelope"
 	"github.com/zerodha/fastglue"
 )
 

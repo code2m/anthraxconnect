@@ -348,7 +348,7 @@ const addCondition = () => {
 }
 
 const emitUpdate = () => {
-  emit('update-group', ruleGroup, props.groupIndex)
+  emit('update-group', ruleGroup.value, props.groupIndex)
 }
 
 const getFieldOperators = (field, fieldType) => {

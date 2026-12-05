@@ -7,14 +7,14 @@ import (
 	"sync"
 	"time"
 
-	whatsappChannel "github.com/abhinavxd/libredesk/internal/inbox/channel/whatsapp"
-	"github.com/abhinavxd/libredesk/internal/streamqueue"
-	"github.com/abhinavxd/libredesk/internal/whatsapp"
+	whatsappChannel "github.com/code2m/anthraxconnect/internal/inbox/channel/whatsapp"
+	"github.com/code2m/anthraxconnect/internal/streamqueue"
+	"github.com/code2m/anthraxconnect/internal/whatsapp"
 )
 
 const (
-	whatsAppStream      = "libredesk:whatsapp:inbound"
-	whatsAppStreamGroup = "libredesk"
+	whatsAppStream      = "anthraxconnect:whatsapp:inbound"
+	whatsAppStreamGroup = "anthraxconnect"
 	whatsAppConsumer    = "ingester"
 
 	// Must exceed the worst-case media-download budget so the reclaimer never re-runs a still-in-flight delivery.

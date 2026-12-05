@@ -3,8 +3,8 @@ package notifier
 import (
 	"fmt"
 
-	"github.com/abhinavxd/libredesk/internal/notification/channels"
-	"github.com/abhinavxd/libredesk/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/notification/channels"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
 )
 
 type NotificationPreferenceStore interface {

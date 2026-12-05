@@ -9,10 +9,10 @@ import (
 	"sync"
 	"sync/atomic"
 
-	amodels "github.com/abhinavxd/libredesk/internal/automation/models"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat/proactive"
+	amodels "github.com/code2m/anthraxconnect/internal/automation/models"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat/proactive"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
 )

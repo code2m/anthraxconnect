@@ -3,8 +3,8 @@ package channels
 import (
 	"encoding/json"
 
-	"github.com/abhinavxd/libredesk/internal/notification/models"
-	wsmodels "github.com/abhinavxd/libredesk/internal/ws/models"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
+	wsmodels "github.com/code2m/anthraxconnect/internal/ws/models"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
 )

@@ -1,6 +1,12 @@
 {
   "name": "anthraxconnect",
   "private": true,
+  "description": "Open-source, self-hosted customer support platform for email, live chat and WhatsApp",
+  "license": "AGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/code2m/anthraxconnect.git"
+  },
   "type": "module",
   "scripts": {
     "update:timezones": "node scripts/update-timezones.mjs",

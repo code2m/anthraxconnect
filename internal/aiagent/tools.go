@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	aimodels "github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/aiagent/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	notifier "github.com/abhinavxd/libredesk/internal/notification"
+	aimodels "github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/aiagent/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	notifier "github.com/code2m/anthraxconnect/internal/notification"
 	"github.com/jmoiron/sqlx/types"
 )
 

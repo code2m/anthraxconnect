@@ -10,7 +10,7 @@
         :style="{ bottom: windowBottom + 'px' }"
       >
         <div
-          class="libredesk-widget-preview flex flex-col h-full bg-background text-foreground rounded-2xl overflow-hidden border border-border"
+          class="anthraxconnect-widget-preview flex flex-col h-full bg-background text-foreground rounded-2xl overflow-hidden border border-border"
           :style="[primaryStyle, { boxShadow: IFRAME_BOX_SHADOW }]"
           :class="isDark ? 'dark' : 'light'"
         >

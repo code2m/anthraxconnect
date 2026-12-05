@@ -18,13 +18,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/crypto"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/ssrf"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	"github.com/abhinavxd/libredesk/internal/version"
-	"github.com/abhinavxd/libredesk/internal/webhook/models"
+	"github.com/code2m/anthraxconnect/internal/crypto"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/ssrf"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/version"
+	"github.com/code2m/anthraxconnect/internal/webhook/models"
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/knadh/go-i18n"
@@ -415,15 +415,15 @@ func (m *Manager) deliverSingleWebhook(webhook models.Webhook, task DeliveryTask
 
 	// Set headers
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "Libredesk-Webhook/"+version.Version)
-	req.Header.Set("X-Libredesk-Event", string(task.Event))
-	req.Header.Set("X-Libredesk-Delivery-Id", task.deliveryID)
-	req.Header.Set("X-Libredesk-Delivery-Attempt", strconv.Itoa(task.attempt))
+	req.Header.Set("User-Agent", "AnthraxConnect-Webhook/"+version.Version)
+	req.Header.Set("X-AnthraxConnect-Event", string(task.Event))
+	req.Header.Set("X-AnthraxConnect-Delivery-Id", task.deliveryID)
+	req.Header.Set("X-AnthraxConnect-Delivery-Attempt", strconv.Itoa(task.attempt))
 
 	// Add signature if secret is provided
 	if webhook.Secret != "" {
 		signature := m.generateSignature(payloadBytes, webhook.Secret)
-		req.Header.Set("X-Libredesk-Signature", signature)
+		req.Header.Set("X-AnthraxConnect-Signature", signature)
 	}
 
 	m.lo.Debug("delivering webhook",

@@ -12,10 +12,10 @@ import (
 	"time"
 
 	webpush "github.com/SherClockHolmes/webpush-go"
-	"github.com/abhinavxd/libredesk/internal/dbutil"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	nmodels "github.com/abhinavxd/libredesk/internal/notification/models"
-	"github.com/abhinavxd/libredesk/internal/ssrf"
+	"github.com/code2m/anthraxconnect/internal/dbutil"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	nmodels "github.com/code2m/anthraxconnect/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/ssrf"
 	"github.com/jmoiron/sqlx"
 	"github.com/jmoiron/sqlx/types"
 	"github.com/knadh/go-i18n"
@@ -281,7 +281,7 @@ func vapidSubject(rootURL string) string {
 	if strings.HasPrefix(rootURL, "https://") {
 		return rootURL
 	}
-	return "support@libredesk.io"
+	return "https://github.com/code2m/anthraxconnect"
 }
 
 func newPushHTTPClient(lo *logf.Logger) *http.Client {

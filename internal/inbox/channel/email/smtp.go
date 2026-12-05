@@ -10,22 +10,22 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/knadh/smtppool/v2"
 )
 
 const (
-	headerReturnPath              = "Return-Path"
-	headerMessageID               = "Message-ID"
-	headerReferences              = "References"
-	headerInReplyTo               = "In-Reply-To"
-	headerLibredeskLoopPrevention = "X-Libredesk-Loop-Prevention"
-	headerAliasVerification       = "X-Libredesk-Alias-Verification"
-	headerLibredeskConversationID = "X-Libredesk-Conversation-UUID"
-	headerAutoreply               = "X-Autoreply"
-	headerAutoSubmitted           = "Auto-Submitted"
+	headerReturnPath                   = "Return-Path"
+	headerMessageID                    = "Message-ID"
+	headerReferences                   = "References"
+	headerInReplyTo                    = "In-Reply-To"
+	headerAnthraxConnectLoopPrevention = "X-AnthraxConnect-Loop-Prevention"
+	headerAliasVerification            = "X-AnthraxConnect-Alias-Verification"
+	headerAnthraxConnectConversationID = "X-AnthraxConnect-Conversation-UUID"
+	headerAutoreply                    = "X-Autoreply"
+	headerAutoSubmitted                = "Auto-Submitted"
 
 	dispositionInline = "inline"
 )
@@ -179,7 +179,7 @@ func (e *Email) Send(m models.OutboundMessage) error {
 		return fmt.Errorf("failed to extract email address from 'From' header: %w", err)
 	}
 	// Loop identity is the inbox UUID, shared by the primary address and all aliases.
-	email.Headers.Set(headerLibredeskLoopPrevention, e.uuid)
+	email.Headers.Set(headerAnthraxConnectLoopPrevention, e.uuid)
 	if m.AliasVerificationToken != "" {
 		email.Headers.Set(headerAliasVerification, m.AliasVerificationToken)
 	}
@@ -226,7 +226,7 @@ func (e *Email) Send(m models.OutboundMessage) error {
 
 	// Set conversation uuid header
 	if m.ConversationUUID != "" {
-		email.Headers.Set(headerLibredeskConversationID, m.ConversationUUID)
+		email.Headers.Set(headerAnthraxConnectConversationID, m.ConversationUUID)
 		e.lo.Debug("conversation uuid header set", "conversation_uuid", m.ConversationUUID)
 	}
 

@@ -1,17 +1,17 @@
 /**
- * Libredesk Chat Widget
+ * AnthraxConnect Chat Widget
  * Embeddable chat widget for websites
  */
 (function () {
     'use strict';
 
-    if (window.__libredeskWidgetLoaded) {
+    if (window.__anthraxconnectWidgetLoaded) {
         return;
     }
-    window.__libredeskWidgetLoaded = true;
+    window.__anthraxconnectWidgetLoaded = true;
     const DEFAULT_LAUNCHER_LOGO_PATH = '/static/public/launcher-logo.png';
 
-    class Libredesk {
+    class AnthraxConnect {
         constructor(config = {}) {
             if (!config.baseURL) {
                 throw new Error('baseURL is required');
@@ -105,7 +105,7 @@
         }
 
         getCookieName (type) {
-            return 'libredesk-' + type + '-' + this.config.inboxID;
+            return 'anthraxconnect-' + type + '-' + this.config.inboxID;
         }
 
         getCookieDomain () {
@@ -180,7 +180,7 @@
                 this.setupMobileDetection();
                 this.setupEventListeners();
             } catch (error) {
-                console.error('Failed to initialize Libredesk Widget:', error);
+                console.error('Failed to initialize AnthraxConnect Widget:', error);
             }
         }
 
@@ -330,7 +330,7 @@
             this.widgetButtonWrapper = widgetButtonWrapper;
 
             this.iframe = document.createElement('iframe');
-            this.iframe.id = `libredesk-widget-${this.config.inboxID}`;
+            this.iframe.id = `anthraxconnect-widget-${this.config.inboxID}`;
             this.toggleButton.setAttribute('aria-controls', this.iframe.id);
             this.iframe.src = `${this.config.baseURL}/widget?inbox_id=${encodeURIComponent(this.config.inboxID)}&parent_origin=${encodeURIComponent(window.location.origin)}` +
                 (this.language ? `&lang=${encodeURIComponent(this.language)}` : '');
@@ -700,7 +700,7 @@
 
         setLauncherIcon (open) {
             this.toggleButton.setAttribute('aria-expanded', String(open));
-            this.toggleButton.setAttribute('aria-label', this.previewData?.labels?.[open ? 'closeChat' : 'openChat'] || 'libredesk');
+            this.toggleButton.setAttribute('aria-label', this.previewData?.labels?.[open ? 'closeChat' : 'openChat'] || 'anthraxconnect');
             const hidden = (deg) => this.reducedMotion ? 'none' : `rotate(${deg}deg) scale(0.9)`;
             if (this.defaultIcon) {
                 this.defaultIcon.style.opacity = open ? '0' : '1';
@@ -814,7 +814,7 @@
                 this.renderPreviews();
                 return;
             }
-            const storageKey = `libredesk-previews-${this.config.inboxID}-${this.previewData?.identity || 'visitor'}`;
+            const storageKey = `anthraxconnect-previews-${this.config.inboxID}-${this.previewData?.identity || 'visitor'}`;
             let dismissed = this.dismissedPreviews || [];
             try { dismissed = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
             dismissed = [...new Set([...dismissed, key])].slice(-200);
@@ -839,7 +839,7 @@
                 this.previewSignature = '';
                 return;
             }
-            const storageKey = `libredesk-previews-${this.config.inboxID}-${data.identity || 'visitor'}`;
+            const storageKey = `anthraxconnect-previews-${this.config.inboxID}-${data.identity || 'visitor'}`;
             let dismissed = this.dismissedPreviews || [];
             try { dismissed = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
             const previews = data.previews.filter(item => !dismissed.includes(item.key)).slice(0, 3);
@@ -1009,27 +1009,27 @@
         }
     }
 
-    Libredesk.prototype.show = Libredesk.prototype.showChat;
-    Libredesk.prototype.hide = Libredesk.prototype.hideChat;
-    Libredesk.prototype.isVisible = function () { return this.isChatVisible; };
-    Libredesk.prototype.onShow = function (fn) { this._onShowCallback = fn; };
-    Libredesk.prototype.onHide = function (fn) { this._onHideCallback = fn; };
-    Libredesk.prototype.onUnreadCountChange = function (fn) { this._onUnreadCountChangeCallback = fn; fn(this.unreadCount); };
+    AnthraxConnect.prototype.show = AnthraxConnect.prototype.showChat;
+    AnthraxConnect.prototype.hide = AnthraxConnect.prototype.hideChat;
+    AnthraxConnect.prototype.isVisible = function () { return this.isChatVisible; };
+    AnthraxConnect.prototype.onShow = function (fn) { this._onShowCallback = fn; };
+    AnthraxConnect.prototype.onHide = function (fn) { this._onHideCallback = fn; };
+    AnthraxConnect.prototype.onUnreadCountChange = function (fn) { this._onUnreadCountChangeCallback = fn; fn(this.unreadCount); };
 
-    window.Libredesk = Libredesk;
+    window.AnthraxConnect = AnthraxConnect;
 
-    window.initLibredesk = function (config = {}) {
-        if (window.Libredesk && window.Libredesk instanceof Libredesk) {
-            console.warn('Libredesk Widget is already initialized');
-            return window.Libredesk;
+    window.initAnthraxConnect = function (config = {}) {
+        if (window.AnthraxConnect && window.AnthraxConnect instanceof AnthraxConnect) {
+            console.warn('AnthraxConnect Widget is already initialized');
+            return window.AnthraxConnect;
         }
-        window.Libredesk = new Libredesk(config);
-        return window.Libredesk;
+        window.AnthraxConnect = new AnthraxConnect(config);
+        return window.AnthraxConnect;
     };
 
     function autoInit () {
-        if (window.LibredeskSettings) {
-            window.initLibredesk(window.LibredeskSettings);
+        if (window.AnthraxConnectSettings) {
+            window.initAnthraxConnect(window.AnthraxConnectSettings);
         }
     }
 

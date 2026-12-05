@@ -106,7 +106,7 @@ const from = ref(new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10)
 const to = ref(new Date().toISOString().slice(0, 10))
 const brandSenderName = computed(() => props.brandName.trim() || t('widget.brandBot'))
 const campaignEventExample = computed(
-  () => `window.Libredesk.trackEvent(${JSON.stringify(campaign.value?.event || 'pricing_viewed')})`
+  () => `window.AnthraxConnect.trackEvent(${JSON.stringify(campaign.value?.event || 'pricing_viewed')})`
 )
 const senderName = (id) => {
   const agent = usersStore.options.find((item) => String(item.value) === String(id))

@@ -24,9 +24,9 @@ describe('Live chat widget language chosen by the host page', () => {
         })
         cy.widgetLauncher().click()
         cy.widgetBody().contains(expected).should('be.visible')
-        cy.window().then((win) => win.Libredesk.setLanguage('de-AT'))
+        cy.window().then((win) => win.AnthraxConnect.setLanguage('de-AT'))
         cy.widgetBody().contains(home.de).should('be.visible')
-        cy.window().then((win) => win.Libredesk.setLanguage(null))
+        cy.window().then((win) => win.AnthraxConnect.setLanguage(null))
         cy.widgetBody().contains(expected).should('be.visible')
       })
     })
@@ -56,7 +56,7 @@ describe('Live chat widget language chosen by the host page', () => {
       cy.visitWidgetHost(inbox.uuid, { language: 'en-US' })
       cy.widgetLauncher().click()
       cy.widgetBody().contains(home.en).should('be.visible')
-      cy.window().then((win) => win.Libredesk.setLanguage('de-DE'))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage('de-DE'))
       cy.widgetBody().contains(home.de).should('be.visible')
     })
   })
@@ -70,8 +70,8 @@ describe('Live chat widget language chosen by the host page', () => {
       cy.widgetLauncher().click()
       cy.widgetBody().contains(home.en).should('be.visible')
       cy.window().then((win) => {
-        win.Libredesk.setLanguage('de-DE')
-        win.Libredesk.setLanguage('zh-CN')
+        win.AnthraxConnect.setLanguage('de-DE')
+        win.AnthraxConnect.setLanguage('zh-CN')
       })
       // eslint-disable-next-line cypress/no-unnecessary-waiting -- the delayed German response must land and be ignored
       cy.wait(1500)
@@ -141,12 +141,12 @@ describe('Widget and help center languages', () => {
       cy.widgetBody().contains('[role="tab"]', 'Help').click()
       cy.widgetBody().contains('Articles en-US').should('be.visible')
 
-      cy.window().then((win) => win.Libredesk.setLanguage('de-AT'))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage('de-AT'))
       cy.wait('@localizedHelp').its('response.body.data.locale').should('eq', 'de')
       cy.widgetBody().contains(home.de).should('be.visible')
       cy.widgetBody().contains('Articles de').should('be.visible')
 
-      cy.window().then((win) => win.Libredesk.setLanguage(''))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage(''))
       cy.wait('@localizedHelp').then(({ request, response }) => {
         expect(new URL(request.url).searchParams.get('locale')).to.eq('en-US')
         expect(response.body.data.locale).to.eq('en-US')
@@ -182,7 +182,7 @@ describe('Widget and help center languages', () => {
       cy.widgetBody().contains('Guide en-GB').click()
       cy.wrap(null).should(() => expect(previousRequested).to.eq(true))
 
-      cy.window().then((win) => win.Libredesk.setLanguage('en-US'))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage('en-US'))
       cy.wait('@localizedHelp').its('response.body.data.locale').should('eq', 'en-US')
       cy.widgetBody().contains('Articles en-US').click()
       cy.widgetBody().find('[role="status"].inset-0').should('not.exist')
@@ -226,7 +226,7 @@ describe('Widget and help center languages', () => {
       cy.widgetBody().find('input').type('Guide')
       cy.wrap(null).should(() => expect(previousRequested).to.eq(true))
 
-      cy.window().then((win) => win.Libredesk.setLanguage('en-US'))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage('en-US'))
       cy.wait('@localizedHelp').its('response.body.data.locale').should('eq', 'en-US')
       cy.widgetBody().find('input').should('have.value', '')
       cy.widgetBody().find('form [role="status"]').should('not.exist')
@@ -255,13 +255,13 @@ describe('Widget and help center languages', () => {
       cy.widgetBody().contains('Guide en-GB').click()
       cy.widgetBody().find('iframe').its('0.contentDocument.body')
         .should('contain', 'Article content en-GB')
-      cy.window().its('Libredesk.isExpanded').should('eq', true)
+      cy.window().its('AnthraxConnect.isExpanded').should('eq', true)
 
-      cy.window().then((win) => win.Libredesk.setLanguage('en-US'))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage('en-US'))
       cy.wait('@localizedHelp').its('response.body.data.locale').should('eq', 'en-US')
       cy.widgetBody().contains('Articles en-US').should('be.visible')
       cy.widgetBody().find('iframe').should('not.exist')
-      cy.window().its('Libredesk.isExpanded').should('eq', false)
+      cy.window().its('AnthraxConnect.isExpanded').should('eq', false)
 
       cy.request(`/api/v1/public/help-centers/${helpCenter.slug}/tree?locale=en-AU`)
         .its('body.data.tree.0.locale').should('eq', 'en-US')
@@ -282,12 +282,12 @@ describe('Widget and help center languages', () => {
       cy.widgetBody().contains('[role="tab"]', 'Help').click()
 
       for (const [requested, resolved] of [['zh-TW', 'zh-Hant'], ['zh-CN', 'zh-Hans'], ['fr-CA', 'de']]) {
-        cy.window().then((win) => win.Libredesk.setLanguage(requested))
+        cy.window().then((win) => win.AnthraxConnect.setLanguage(requested))
         cy.wait('@localizedHelp').its('response.body.data.locale').should('eq', resolved)
         cy.widgetBody().contains(`Articles ${resolved}`).should('be.visible')
       }
 
-      cy.window().then((win) => win.Libredesk.setLanguage(null))
+      cy.window().then((win) => win.AnthraxConnect.setLanguage(null))
       cy.wait('@localizedHelp').then(({ request, response }) => {
         expect(new URL(request.url).searchParams.get('fallback_locale')).to.eq(null)
         expect(response.body.data.locale).to.eq('en-US')

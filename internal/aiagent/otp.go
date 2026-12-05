@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/redis/go-redis/v9"
 )
 

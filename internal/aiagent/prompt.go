@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/aiagent/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/aiagent/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
 )
 
 const basePrompt = `You are %s, a helpful, friendly support assistant. You are replying directly to a customer in a live support conversation, and your reply is sent to them with no human review.

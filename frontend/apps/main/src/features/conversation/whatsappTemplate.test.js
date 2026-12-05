@@ -37,7 +37,7 @@ describe('editable WhatsApp templates', () => {
     }
   )
   it('protects reserved surveys', () => {
-    expect(canEditWhatsAppTemplate({ ...template, name: 'libredesk_csat_2' })).toBe(false)
+    expect(canEditWhatsAppTemplate({ ...template, name: 'anthraxconnect_csat_2' })).toBe(false)
   })
   it('blocks carousel editing', () => {
     expect(canEditWhatsAppTemplate({ ...template, component_types: ['BODY', 'CAROUSEL'] })).toBe(

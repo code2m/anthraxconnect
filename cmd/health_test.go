@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq"
 	"github.com/valyala/fasthttp"
@@ -25,7 +25,7 @@ func healthStatus(t *testing.T, db *sqlx.DB) int {
 // A database that does not answer must fail the health check.
 func TestHealthCheckFailsWhenDatabaseIsDown(t *testing.T) {
 	// sqlx.Open does not connect, so this only fails once the handler pings.
-	db, err := sqlx.Open("postgres", "host=127.0.0.1 port=1 user=libredesk dbname=libredesk sslmode=disable connect_timeout=1")
+	db, err := sqlx.Open("postgres", "host=127.0.0.1 port=1 user=anthraxconnect dbname=anthraxconnect sslmode=disable connect_timeout=1")
 	if err != nil {
 		t.Fatalf("opening database: %v", err)
 	}

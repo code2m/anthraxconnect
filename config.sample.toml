@@ -4,9 +4,9 @@ log_level = "debug"
 # Environment: dev, prod.
 # Setting to "dev" will enable color logging in terminal.
 env = "dev"
-# The inherited checker tracks LibreDesk releases, not AnthraxConnect releases.
-# Keep disabled until an AnthraxConnect update feed is available.
-check_updates = false
+# Check this repository's GitHub releases for updates. New versions are shown as a
+# banner in the admin panel.
+check_updates = true
 # Encryption key. Generate using `openssl rand -hex 16` must be 32 characters long.
 encryption_key = "your-32-char-random-string-here!"
 # Path to a directory with custom static files and templates to override the defaults.
@@ -41,9 +41,9 @@ read_buffer_size = 65536
 keepalive_timeout = "10s"
 
 [auth]
-# Allow users to sign in with their libredesk email and password.
+# Allow users to sign in with their anthraxconnect email and password.
 # Disable this only after configuring and enabling at least one OIDC provider.
-# libredesk automatically keeps local login available when no OIDC provider is enabled to prevent lockout.
+# anthraxconnect automatically keeps local login available when no OIDC provider is enabled to prevent lockout.
 # If an enabled provider is unavailable or misconfigured, set auth.local_login_enabled = true to restore password login.
 local_login_enabled = true
 
@@ -86,9 +86,9 @@ host = "db"
 # Database port, default is 5432.
 port = 5432
 # Update the following values with your database credentials.
-user = "libredesk"
-password = "libredesk"
-database = "libredesk"
+user = "anthraxconnect"
+password = "change-me"
+database = "anthraxconnect"
 ssl_mode = "disable"
 # Maximum number of open database connections
 max_open = 30
@@ -154,7 +154,7 @@ queue_size = 10000
 timeout = "15s"
 # Maximum retries after the initial delivery. 0 disables retries.
 # Network errors and HTTP 408, 425, 429 and 5xx responses are retried.
-# Retries preserve the body, signature and X-Libredesk-Delivery-Id so receivers can drop duplicates.
+# Retries preserve the body, signature and X-AnthraxConnect-Delivery-Id so receivers can drop duplicates.
 # Pending retries live in memory and are lost on restart.
 max_retries = 3
 # Initial retry delay. Doubles between retries (5s, 10s, 20s), capped at 10 minutes.

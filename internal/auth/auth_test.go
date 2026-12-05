@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
 	"github.com/alicebob/miniredis/v2"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/redis/go-redis/v9"
 	"github.com/valyala/fasthttp"
@@ -305,7 +305,7 @@ func TestSessionIndexFailureDoesNotAuthenticate(t *testing.T) {
 		t.Fatal("login succeeded without indexing the session")
 	}
 	var cookie fasthttp.Cookie
-	cookie.SetKey("libredesk_session")
+	cookie.SetKey("anthraxconnect_session")
 	if !r.RequestCtx.Response.Header.Cookie(&cookie) {
 		t.Fatal("missing session cookie")
 	}
@@ -365,7 +365,7 @@ func TestSessionRevocationWaitsForRegistration(t *testing.T) {
 		t.Fatal(err)
 	}
 	var cookie fasthttp.Cookie
-	cookie.SetKey("libredesk_session")
+	cookie.SetKey("anthraxconnect_session")
 	if !r.RequestCtx.Response.Header.Cookie(&cookie) {
 		t.Fatal("missing session cookie")
 	}
@@ -404,7 +404,7 @@ func TestSessionValuesPreserveLoginAndReplaceInvalidCookies(t *testing.T) {
 				t.Fatal(err)
 			}
 			var responseCookie fasthttp.Cookie
-			responseCookie.SetKey("libredesk_session")
+			responseCookie.SetKey("anthraxconnect_session")
 			hasCookie := r.RequestCtx.Response.Header.Cookie(&responseCookie)
 			if cookieType == "authenticated" {
 				if hasCookie {
@@ -457,7 +457,7 @@ func sessionRequest(cookie string) *fastglue.Request {
 	r.RequestCtx.Init(&req, nil /** remoteAddr **/, nil /** logger **/)
 	r.RequestCtx.Request.SetRequestURI("https://app.example.com/")
 	if cookie != "" {
-		r.RequestCtx.Request.Header.SetCookie("libredesk_session", cookie)
+		r.RequestCtx.Request.Header.SetCookie("anthraxconnect_session", cookie)
 	}
 	return r
 }
@@ -469,7 +469,7 @@ func saveTestSession(t *testing.T, a *Auth, id int) string {
 		t.Fatal(err)
 	}
 	var cookie fasthttp.Cookie
-	cookie.SetKey("libredesk_session")
+	cookie.SetKey("anthraxconnect_session")
 	if !r.RequestCtx.Response.Header.Cookie(&cookie) {
 		t.Fatal("missing session cookie")
 	}

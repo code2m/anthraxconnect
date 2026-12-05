@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
-	"github.com/abhinavxd/libredesk/internal/conversation/models"
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	"github.com/abhinavxd/libredesk/internal/testutil"
+	"github.com/code2m/anthraxconnect/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/conversation/models"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/testutil"
 	"github.com/volatiletech/null/v9"
 )
 

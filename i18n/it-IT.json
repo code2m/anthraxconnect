@@ -161,7 +161,7 @@
   "admin.inbox.livechat.homeScreen.fadeBackground": "Dissolvenza sfondo",
   "admin.inbox.livechat.homeScreen.fadeBackground.description": "Sfuma lo sfondo dell'intestazione nell'area dei contenuti sottostante",
   "admin.inbox.livechat.homeScreen.headerTextColor.description": "Colore del testo di benvenuto e introduzione nella schermata iniziale",
-  "admin.inbox.livechat.installation.identity.addJwt": "Aggiungi il JWT firmato a LibredeskSettings:",
+  "admin.inbox.livechat.installation.identity.addJwt": "Aggiungi il JWT firmato a AnthraxConnectSettings:",
   "admin.inbox.livechat.installation.identity.description": "Verifica gli utenti collegati in modo che le conversazioni siano collegate ai loro account reali e gli utenti non possano impersonarsi a vicenda.",
   "admin.inbox.livechat.installation.identity.howItWorks": "Il tuo server genera un JWT firmato contenente i dati dell'utente. Usa la chiave segreta dalla scheda Sicurezza per firmarlo con l'algoritmo HS256.",
   "admin.inbox.livechat.installation.identity.secretWarning": "Non esporre mai la chiave segreta nel codice lato client. Genera sempre il JWT sul tuo server.",

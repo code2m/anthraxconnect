@@ -10,7 +10,7 @@ describe('Login Component', () => {
                     "app.favicon_url": "http://localhost:9000/favicon.ico",
                     "app.lang": "en",
                     "app.logo_url": "http://localhost:9000/logo.png",
-                    "app.site_name": "libredesk",
+                    "app.site_name": "anthraxconnect",
                     "app.sso_providers": [
                         {
                             "client_id": "xx",
@@ -194,10 +194,10 @@ describe('Logout', () => {
     })
 
     it('preserves the login when an SSO provider is unavailable', () => {
-        cy.getCookie('libredesk_session').then((cookie) => {
+        cy.getCookie('anthraxconnect_session').then((cookie) => {
             cy.request({ url: '/api/v1/oidc/999999/login', followRedirect: false })
                 .its('status').should('eq', 302)
-            cy.getCookie('libredesk_session').its('value').should('eq', cookie.value)
+            cy.getCookie('anthraxconnect_session').its('value').should('eq', cookie.value)
         })
         cy.request('/api/v1/agents/me').its('status').should('eq', 200)
     })

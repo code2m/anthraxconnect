@@ -1,6 +1,6 @@
 // Copyright Kailash Nadh (https://github.com/knadh/listmonk)
 // SPDX-License-Identifier: AGPL-3.0
-// Adapted from listmonk for Libredesk.
+// Adapted from listmonk for AnthraxConnect.
 
 package main
 
@@ -8,15 +8,18 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strings"
 	"time"
 
 	"golang.org/x/mod/semver"
 )
 
-const updateCheckURL = "https://updates.libredesk.io/updates.json"
+// updateCheckURL points at this repository's latest published GitHub release.
+const updateCheckURL = "https://api.github.com/repos/code2m/anthraxconnect/releases/latest"
 
 const updateCheckTimeout = 10 * time.Second
 
+// AppUpdate mirrors the shape the admin UI expects for an available update.
 type AppUpdate struct {
 	Update struct {
 		ReleaseVersion string `json:"release_version"`
@@ -27,13 +30,17 @@ type AppUpdate struct {
 		// This is computed and set locally based on the local version.
 		IsNew bool `json:"is_new"`
 	} `json:"update"`
-	Messages []struct {
-		Date        string `json:"date"`
-		Title       string `json:"title"`
-		Description string `json:"description"`
-		URL         string `json:"url"`
-		Priority    string `json:"priority"`
-	} `json:"messages"`
+}
+
+// githubRelease is the subset of the GitHub releases API this app reads.
+type githubRelease struct {
+	TagName     string `json:"tag_name"`
+	Name        string `json:"name"`
+	Body        string `json:"body"`
+	HTMLURL     string `json:"html_url"`
+	PublishedAt string `json:"published_at"`
+	Draft       bool   `json:"draft"`
+	Prerelease  bool   `json:"prerelease"`
 }
 
 // checkUpdates is a blocking function that checks for updates to the app
@@ -48,6 +55,9 @@ func checkUpdates(curVersion string, interval time.Duration, app *App) {
 			app.lo.Warn("error checking for app updates", "err", err)
 			return
 		}
+		if out == nil {
+			return
+		}
 
 		if isNewRelease(curVersion, out.Update.ReleaseVersion) {
 			out.Update.IsNew = true
@@ -60,7 +70,7 @@ func checkUpdates(curVersion string, interval time.Duration, app *App) {
 	}
 
 	// Give a 5 minute buffer after app start in case the admin wants to disable
-	// update checks entirely and not make a request to upstream.
+	// update checks entirely and not make a request at startup.
 	time.Sleep(time.Minute * 5)
 	fnCheck()
 
@@ -77,21 +87,56 @@ func isNewRelease(curVersion, releaseVersion string) bool {
 	return semver.IsValid(releaseVersion) && semver.Compare(releaseVersion, curVersion) > 0
 }
 
+// fetchAppUpdate reads the latest GitHub release and converts it to AppUpdate.
+// A repository without any published release (404) is not an error.
 func fetchAppUpdate(client *http.Client, url string) (*AppUpdate, error) {
-	resp, err := client.Get(url)
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("User-Agent", "anthraxconnect")
+
+	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, nil
+	}
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 
-	var out AppUpdate
-	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+	var rel githubRelease
+	if err := json.NewDecoder(resp.Body).Decode(&rel); err != nil {
 		return nil, err
 	}
+	if rel.Draft || rel.Prerelease || rel.TagName == "" {
+		return nil, nil
+	}
 
+	var out AppUpdate
+	out.Update.ReleaseVersion = rel.TagName
+	out.Update.URL = rel.HTMLURL
+	out.Update.Description = releaseDescription(rel)
+	if t, err := time.Parse(time.RFC3339, rel.PublishedAt); err == nil {
+		out.Update.ReleaseDate = t.Format("2006-01-02")
+	}
 	return &out, nil
+}
+
+// releaseDescription returns a short, single-line summary for the update banner.
+func releaseDescription(rel githubRelease) string {
+	desc := strings.TrimSpace(rel.Name)
+	if desc == "" {
+		desc = strings.TrimSpace(strings.SplitN(rel.Body, "\n", 2)[0])
+	}
+	desc = strings.TrimLeft(desc, "# ")
+	if len(desc) > 200 {
+		desc = strings.TrimSpace(desc[:200]) + "…"
+	}
+	return desc
 }

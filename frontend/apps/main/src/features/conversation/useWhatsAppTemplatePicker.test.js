@@ -48,7 +48,7 @@ describe('restoring a WhatsApp template draft', () => {
   it.each([
     [],
     [{ ...template, status: 'REJECTED' }],
-    [{ ...template, name: 'libredesk_csat_reserved' }],
+    [{ ...template, name: 'anthraxconnect_csat_reserved' }],
     [{ ...template, header_type: 'IMAGE' }]
   ])('does not restore an unavailable or unsupported template (%j)', async (...templates) => {
     api.getWhatsAppTemplates.mockResolvedValue({ data: { data: templates } })

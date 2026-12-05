@@ -18,14 +18,14 @@ import (
 	"strings"
 	"time"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/helpcenter"
-	hcmodels "github.com/abhinavxd/libredesk/internal/helpcenter/models"
-	"github.com/abhinavxd/libredesk/internal/httputil"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	"github.com/abhinavxd/libredesk/internal/media"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/helpcenter"
+	hcmodels "github.com/code2m/anthraxconnect/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/httputil"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	"github.com/code2m/anthraxconnect/internal/media"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 	"github.com/knadh/stuffbin"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastcache/v4"
@@ -52,7 +52,7 @@ const (
 
 	helpCenterCacheControl = "public, no-cache"
 
-	fastCachePrefix = "libredesk:cache:"
+	fastCachePrefix = "anthraxconnect:cache:"
 
 	helpCenterCacheTTL = 30 * time.Minute
 

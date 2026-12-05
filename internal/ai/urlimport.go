@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	aimodels "github.com/abhinavxd/libredesk/internal/ai/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/stringutil"
+	aimodels "github.com/code2m/anthraxconnect/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/stringutil"
 )
 
 const (
@@ -56,7 +56,7 @@ func (m *Manager) fetchURL(ctx context.Context, pageURL string) (string, string,
 	if err != nil {
 		return "", "", err
 	}
-	req.Header.Set("User-Agent", "libredesk")
+	req.Header.Set("User-Agent", "anthraxconnect")
 	resp, err := m.httpClient.Do(req)
 	if err != nil {
 		return "", "", err

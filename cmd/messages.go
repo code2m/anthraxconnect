@@ -4,11 +4,11 @@ import (
 	"slices"
 	"strings"
 
-	amodels "github.com/abhinavxd/libredesk/internal/auth/models"
-	authzModels "github.com/abhinavxd/libredesk/internal/authz/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	amodels "github.com/code2m/anthraxconnect/internal/auth/models"
+	authzModels "github.com/code2m/anthraxconnect/internal/authz/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

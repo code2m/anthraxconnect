@@ -176,7 +176,7 @@
   "admin.inbox.livechat.homeScreen.fadeBackground": "渐变背景",
   "admin.inbox.livechat.homeScreen.fadeBackground.description": "将标题背景融合到下方内容区域",
   "admin.inbox.livechat.homeScreen.headerTextColor.description": "主屏幕上问候语和介绍文本的颜色",
-  "admin.inbox.livechat.installation.identity.addJwt": "将已签名的 JWT 添加到 LibredeskSettings：",
+  "admin.inbox.livechat.installation.identity.addJwt": "将已签名的 JWT 添加到 AnthraxConnectSettings：",
   "admin.inbox.livechat.installation.identity.description": "验证登录用户，以便会话链接到其真实帐户，并且用户不能相互冒充。",
   "admin.inbox.livechat.installation.identity.howItWorks": "您的服务器生成包含用户详细信息的已签名 JWT。使用“安全”选项卡中的密钥以 HS256 算法对其签名。",
   "admin.inbox.livechat.installation.identity.secretWarning": "切勿在客户端代码中暴露密钥。始终在您的服务器上生成 JWT。",

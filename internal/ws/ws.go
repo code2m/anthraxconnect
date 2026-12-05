@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
-	"github.com/abhinavxd/libredesk/internal/ws/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/ws/models"
 	"github.com/fasthttp/websocket"
 	"github.com/zerodha/logf"
 )

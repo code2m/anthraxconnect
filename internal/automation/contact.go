@@ -1,9 +1,9 @@
 package automation
 
 import (
-	"github.com/abhinavxd/libredesk/internal/automation/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/automation/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 )
 
 func (e *Engine) MatchesContact(group models.RuleGroup, contact umodels.User) bool {

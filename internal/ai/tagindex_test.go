@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/ai/models"
+	"github.com/code2m/anthraxconnect/internal/ai/models"
 )
 
 func TestDiffTagIndex(t *testing.T) {

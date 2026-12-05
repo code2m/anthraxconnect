@@ -236,13 +236,13 @@ func TestChunkHTMLContent_PlainText(t *testing.T) {
 		content string
 	}{
 		{"short plain text", "25 MB"},
-		{"plain sentence no tags", "The binary size of libredesk is about 25 MB."},
+		{"plain sentence no tags", "The binary size of anthraxconnect is about 25 MB."},
 		{"text with inline tag only", "Size is <b>25 MB</b>"},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			chunks, err := ChunkHTMLContent("Whats binary size of libredesk", tc.content)
+			chunks, err := ChunkHTMLContent("Whats binary size of anthraxconnect", tc.content)
 			require.NoError(t, err)
 			require.Len(t, chunks, 1, "plain text must still produce one chunk to embed")
 			assert.Contains(t, chunks[0], "25 MB")
@@ -1229,11 +1229,11 @@ Let's get you set up in just a few minutes.</code></pre>
 <h1>Complete Configuration File</h1>
 <p>Below is the complete configuration file for our application. Copy this to your <code>config.toml</code> file:</p>
 
-<pre><code># LibreDesk Configuration File
+<pre><code># AnthraxConnect Configuration File
 # This file contains all configuration options for the application
 
 [app]
-name = "LibreDesk"
+name = "AnthraxConnect"
 version = "0.9.0"
 environment = "production"
 debug = false
@@ -1251,7 +1251,7 @@ max_header_bytes = 1048576
 driver = "postgres"
 host = "localhost"
 port = 5432
-name = "libredesk"
+name = "anthraxconnect"
 user = "postgres"
 password = "your_password_here"
 sslmode = "disable"
@@ -1358,7 +1358,7 @@ max_custom_attributes = 50</code></pre>
 
 <p>After updating your configuration file, restart the application to apply the changes:</p>
 
-<pre><code>sudo systemctl restart libredesk</code></pre>`,
+<pre><code>sudo systemctl restart anthraxconnect</code></pre>`,
 	}
 }
 
@@ -1589,7 +1589,7 @@ func TestRealWorldScenarios(t *testing.T) {
 			validationCallback: func(t *testing.T, chunks []string, scenario string) {
 				hasCodeBlocks := false
 				for _, chunk := range chunks {
-					if strings.Contains(chunk, "LibreDesk Configuration") {
+					if strings.Contains(chunk, "AnthraxConnect Configuration") {
 						hasCodeBlocks = true
 					}
 				}

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/abhinavxd/libredesk/internal/helpcenter/models"
+	"github.com/code2m/anthraxconnect/internal/helpcenter/models"
 )
 
 func TestSanitizeAssetURL(t *testing.T) {

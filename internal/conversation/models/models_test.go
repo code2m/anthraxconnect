@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/attachment"
+	"github.com/code2m/anthraxconnect/internal/attachment"
 )
 
 func TestTranscript(t *testing.T) {

@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	conversationmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/inbox"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/email/oauth"
-	"github.com/abhinavxd/libredesk/internal/inbox/models"
+	conversationmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/inbox"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/email/oauth"
+	"github.com/code2m/anthraxconnect/internal/inbox/models"
 	"github.com/knadh/smtppool/v2"
 	"github.com/zerodha/logf"
 	xoauth2 "golang.org/x/oauth2"
@@ -164,7 +164,7 @@ func (e *Email) StartAliasVerification(alias, token string) error {
 		To:                     []string{cmp.Or(e.ReplyToAddress(), e.PrimaryAddress())},
 		Subject:                "Anthrax Connect alias verification",
 		ContentType:            conversationmodels.ContentTypeText,
-		Content:                "This message verifies the sending capability of a libredesk email alias.",
+		Content:                "This message verifies the sending capability of a anthraxconnect email alias.",
 		SourceID:               "alias-verification-" + token + "@" + domain,
 		AliasVerificationToken: token,
 	})

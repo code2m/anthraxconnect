@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/abhinavxd/libredesk/internal/notification/models"
+	"github.com/code2m/anthraxconnect/internal/notification/models"
 	"github.com/volatiletech/null/v9"
 )
 

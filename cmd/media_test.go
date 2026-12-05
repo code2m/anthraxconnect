@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	mmodels "github.com/abhinavxd/libredesk/internal/media/models"
+	mmodels "github.com/code2m/anthraxconnect/internal/media/models"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
 )

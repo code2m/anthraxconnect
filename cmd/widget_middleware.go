@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	"github.com/abhinavxd/libredesk/internal/httputil"
-	"github.com/abhinavxd/libredesk/internal/inbox/channel/livechat"
-	imodels "github.com/abhinavxd/libredesk/internal/inbox/models"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	"github.com/code2m/anthraxconnect/internal/httputil"
+	"github.com/code2m/anthraxconnect/internal/inbox/channel/livechat"
+	imodels "github.com/code2m/anthraxconnect/internal/inbox/models"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/google/uuid"
 	"github.com/valyala/fasthttp"
 	"github.com/zerodha/fastglue"
@@ -21,9 +21,9 @@ const (
 	ctxWidgetInbox     = "widget_inbox"
 	ctxWidgetConfig    = "widget_config"
 
-	hdrWidgetInboxID      = "X-Libredesk-Inbox-ID"
-	hdrWidgetVisitorToken = "X-Libredesk-Visitor-Token"
-	hdrClearVisitorToken  = "X-Libredesk-Clear-Visitor"
+	hdrWidgetInboxID      = "X-AnthraxConnect-Inbox-ID"
+	hdrWidgetVisitorToken = "X-AnthraxConnect-Visitor-Token"
+	hdrClearVisitorToken  = "X-AnthraxConnect-Clear-Visitor"
 )
 
 // validateWidgetInbox middleware validates the inbox from the request header or query param,

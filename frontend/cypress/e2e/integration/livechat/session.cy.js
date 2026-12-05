@@ -164,11 +164,11 @@ describe('Live chat widget session and auth', () => {
     cy.then(() =>
       cy
         .widgetApi('GET', '/api/v1/widget/chat/conversations', contactToken, jwtInbox.uuid, null, {
-          headers: { 'X-Libredesk-Visitor-Token': visitorToken }
+          headers: { 'X-AnthraxConnect-Visitor-Token': visitorToken }
         })
         .then((res) => {
           expect(res.status).to.eq(200)
-          expect(res.headers['x-libredesk-clear-visitor'], 'visitor token not cleared after merge').to.eq('true')
+          expect(res.headers['x-anthraxconnect-clear-visitor'], 'visitor token not cleared after merge').to.eq('true')
         })
     )
 

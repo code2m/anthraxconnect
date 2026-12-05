@@ -15,7 +15,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	nmodels "github.com/abhinavxd/libredesk/internal/notification/models"
+	nmodels "github.com/code2m/anthraxconnect/internal/notification/models"
 	"github.com/jmoiron/sqlx/types"
 	"github.com/zerodha/logf"
 )
@@ -205,7 +205,7 @@ func TestVAPIDSubject(t *testing.T) {
 	if got := vapidSubject("https://desk.example/"); got != "https://desk.example" {
 		t.Fatalf("HTTPS subject = %q", got)
 	}
-	if got := vapidSubject("http://localhost:9000"); got != "support@libredesk.io" {
+	if got := vapidSubject("http://localhost:9000"); got != "https://github.com/code2m/anthraxconnect" {
 		t.Fatalf("local subject = %q", got)
 	}
 }

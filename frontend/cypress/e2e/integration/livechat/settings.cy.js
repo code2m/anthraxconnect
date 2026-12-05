@@ -101,7 +101,7 @@ describe('Live chat widget settings and init rules', () => {
             method: 'POST',
             url: '/api/v1/widget/chat/conversations/init',
             headers: {
-              'X-Libredesk-Inbox-ID': inbox.uuid,
+              'X-AnthraxConnect-Inbox-ID': inbox.uuid,
               Authorization: `Bearer ${token}`
             },
             body: { message: 'Second conversation' },
@@ -118,7 +118,7 @@ describe('Live chat widget settings and init rules', () => {
       cy.request({
         method: 'POST',
         url: '/api/v1/widget/chat/conversations/init',
-        headers: { 'X-Libredesk-Inbox-ID': inbox.uuid },
+        headers: { 'X-AnthraxConnect-Inbox-ID': inbox.uuid },
         body: {},
         failOnStatusCode: false
       })

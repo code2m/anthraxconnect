@@ -2,7 +2,7 @@
 
 A small HTTP server for trying out custom tools without wiring up a real backend.
 It holds two fake accounts and looks them up by the contact's external user id,
-which AnthraxConnect sends in the `X-Libredesk-Contact-External-Id` header. Add your
+which AnthraxConnect sends in the `X-AnthraxConnect-Contact-External-Id` header. Add your
 own test users by editing the `users` map in `main.go`.
 
 AI assistants call every enabled custom tool. Copilot and Generate Reply call the
@@ -28,16 +28,16 @@ This happens server-side, so the model cannot see or change any of it:
 
 | Header                            | Value                                              |
 | --------------------------------- | -------------------------------------------------- |
-| `X-Libredesk-Contact-Id`          | internal contact id                                |
-| `X-Libredesk-Contact-External-Id` | external user id (from the livechat JWT), if any    |
-| `X-Libredesk-Contact-Type`        | `contact` or `visitor`                             |
-| `X-Libredesk-Contact-Email`       | contact email, if known                            |
-| `X-Libredesk-Contact-Verified`    | `true` only after OTP/JWT identity verification    |
-| `X-Libredesk-Conversation-UUID`   | conversation uuid                                  |
-| `X-Libredesk-Inbox-Id`            | inbox id                                           |
+| `X-AnthraxConnect-Contact-Id`          | internal contact id                                |
+| `X-AnthraxConnect-Contact-External-Id` | external user id (from the livechat JWT), if any    |
+| `X-AnthraxConnect-Contact-Type`        | `contact` or `visitor`                             |
+| `X-AnthraxConnect-Contact-Email`       | contact email, if known                            |
+| `X-AnthraxConnect-Contact-Verified`    | `true` only after OTP/JWT identity verification    |
+| `X-AnthraxConnect-Conversation-UUID`   | conversation uuid                                  |
+| `X-AnthraxConnect-Inbox-Id`            | inbox id                                           |
 
 A visitor can type any email address into a chat, so only trust
-`X-Libredesk-Contact-Email` for account data when `X-Libredesk-Contact-Verified`
+`X-AnthraxConnect-Contact-Email` for account data when `X-AnthraxConnect-Contact-Verified`
 is `true`. This server returns a 403 otherwise.
 
 Work out who the customer is from these headers and nothing else. The request body

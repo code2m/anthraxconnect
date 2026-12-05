@@ -3,10 +3,10 @@ package authz
 import (
 	"slices"
 
-	authzmodels "github.com/abhinavxd/libredesk/internal/authz/models"
-	cmodels "github.com/abhinavxd/libredesk/internal/conversation/models"
-	"github.com/abhinavxd/libredesk/internal/envelope"
-	umodels "github.com/abhinavxd/libredesk/internal/user/models"
+	authzmodels "github.com/code2m/anthraxconnect/internal/authz/models"
+	cmodels "github.com/code2m/anthraxconnect/internal/conversation/models"
+	"github.com/code2m/anthraxconnect/internal/envelope"
+	umodels "github.com/code2m/anthraxconnect/internal/user/models"
 	"github.com/knadh/go-i18n"
 	"github.com/volatiletech/null/v9"
 	"github.com/zerodha/logf"
