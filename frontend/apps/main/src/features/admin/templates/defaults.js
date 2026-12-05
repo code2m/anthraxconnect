@@ -16,9 +16,8 @@ export const DEFAULT_OUTGOING_TEMPLATE_BODY = `<!doctype html>
 <body style="margin: 0; background-color: #f0f1f3; font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 26px; color: #444;">
   <div class="email-container" style="padding: 32px 16px;">
     <div class="email-card" style="max-width: 525px; margin: 0 auto; padding: 32px; background-color: #fff; border-radius: 5px; overflow-wrap: anywhere;">
-      {{/* Optional logo. Replace the image URL and alt text, or remove this div. */}}
       <div style="margin-bottom: 28px; background-color: #C71616; border-radius: 5px; padding: 14px 18px; text-align: center;">
-        <img src="https://shopanthrax.com/media/logo/stores/1/anthrax-sportswear-white-logo.png" alt="Anthrax Connect" width="110" style="display: inline-block; width: 110px; max-width: 100%; height: auto; border: 0;">
+        <img src="{{ RootURL }}/images/logo-white.png" alt="Anthrax Connect" width="110" style="display: inline-block; width: 110px; max-width: 100%; height: auto; border: 0;">
       </div>
 
       {{/* Uses the recipient's first name when available, otherwise displays Hi. */}}

@@ -1,5 +1,9 @@
 FROM alpine:3.24
 
+LABEL org.opencontainers.image.title="AnthraxConnect" \
+      org.opencontainers.image.vendor="AnthraxConnect" \
+      org.opencontainers.image.licenses="AGPL-3.0"
+
 # Install necessary packages
 RUN apk --no-cache add ca-certificates tzdata
 

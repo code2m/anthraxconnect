@@ -1,7 +1,8 @@
 services:
-  # Libredesk app
+  # AnthraxConnect app
   app:
-    image: libredesk/libredesk:latest
+    image: anthraxconnect:local
+    build: .
     container_name: libredesk_app
     restart: unless-stopped
     ports:

@@ -16,8 +16,8 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           # v3 requires this input even though this workflow only runs on pull_request_target.
           issue_message: |
-            Thanks for opening your first issue in Libredesk. A maintainer will take a look soon.
+            Thanks for opening your first issue in AnthraxConnect. A maintainer will take a look soon.
           pr_message: |
-            Thanks for opening your first pull request in Libredesk.
+            Thanks for opening your first pull request in AnthraxConnect.
 
-            Please give [CONTRIBUTING.md](https://github.com/abhinavxd/libredesk/blob/main/CONTRIBUTING.md) a read if you haven't already, it covers the setup, code style and the checks this PR needs to pass. A maintainer will review this soon.
+            Please give [CONTRIBUTING.md](https://github.com/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/CONTRIBUTING.md) a read if you haven't already, it covers the setup, code style and the checks this PR needs to pass. A maintainer will review this soon.

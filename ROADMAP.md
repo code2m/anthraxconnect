@@ -1,14 +1,11 @@
-# Libredesk Roadmap
+# AnthraxConnect roadmap
 
-The open-source customer support platform you actually own.
-One app for email, live chat, WhatsApp, and more — self-hosted, with no per-seat pricing.
+Current priorities before the first public release:
 
-## In Progress
-- Customer portal for managing tickets
-- Contact merging
-- 2FA for password login
-- Advanced conversation reports
-- Telegram channel
+- Complete and verify installation from a clean environment.
+- Resolve failing tests and assess dependency security advisories.
+- Configure AnthraxConnect releases and container publishing for this repository.
+- Provide access to the matching source version from the application.
 
-## Planned
-
+Propose features and discuss priorities through this repository's issues. Features are announced
+when they are implemented and validated.

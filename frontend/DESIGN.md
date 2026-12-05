@@ -1,4 +1,4 @@
-# libredesk Design System
+# AnthraxConnect design system
 
 Update this guide only for verified shared styles and component usage. Keep screen decisions in PRs or audit notes.
 

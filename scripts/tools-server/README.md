@@ -2,7 +2,7 @@
 
 A small HTTP server for trying out custom tools without wiring up a real backend.
 It holds two fake accounts and looks them up by the contact's external user id,
-which libredesk sends in the `X-Libredesk-Contact-External-Id` header. Add your
+which AnthraxConnect sends in the `X-Libredesk-Contact-External-Id` header. Add your
 own test users by editing the `users` map in `main.go`.
 
 AI assistants call every enabled custom tool. Copilot and Generate Reply call the
@@ -21,9 +21,9 @@ It listens on `:7070`, or pass `-addr` to change that. Every request logs the co
 headers and the raw args JSON the model sent, which is usually enough to work out
 why a tool call did not do what you expected.
 
-## Headers libredesk sends
+## Headers AnthraxConnect sends
 
-Libredesk injects the contact and conversation context on every custom tool call.
+AnthraxConnect injects the contact and conversation context on every custom tool call.
 This happens server-side, so the model cannot see or change any of it:
 
 | Header                            | Value                                              |

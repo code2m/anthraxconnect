@@ -1,57 +1,53 @@
-# Libredesk frontend
+# AnthraxConnect frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+The Vue 3 frontend contains the main application, live-chat widget, and shared UI components.
+Run the commands below from `frontend`. Use the Node.js requirements and pnpm version in
+[package.json](package.json).
 
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+## Setup and development
 
 ```sh
-npm install
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev:main
+# Or run the widget development server:
+corepack pnpm dev:widget
 ```
 
-### Compile and Hot-Reload for Development
+The backend defaults to `http://127.0.0.1:9000`. Override the proxy with `LD_API_TARGET` and
+`LD_WS_TARGET`; `LD_DEV_PORT` and `LD_WIDGET_DEV_PORT` override the development ports.
+See the [repository README](../README.md) for backend and database setup.
+
+## Production builds
 
 ```sh
-npm run dev
+corepack pnpm build:main
+corepack pnpm build:widget
+corepack pnpm build:widget-loader
 ```
 
-### Compile and Minify for Production
+Build output is written to `dist/main`, `dist/widget`, and `../static/widget.min.js`.
+Use `make build` from the repository root to build and embed all application assets.
+
+## Tests
 
 ```sh
-npm run build
+corepack pnpm test:run
 ```
 
-### Run Headed Component Tests with [Cypress Component Testing](https://on.cypress.io/component)
+Cypress end-to-end tests target a running backend at `http://localhost:9000`:
 
 ```sh
-npm run test:unit:dev # or `npm run test:unit` for headless testing
+corepack pnpm test:e2e:ci
 ```
 
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
+Use an isolated test installation. The complete setup, including PostgreSQL, Redis, MailHog,
+System credentials, and the mock WhatsApp API, is in
+[the CI workflow](../.github/workflows/frontend-ci.yml).
+
+## Formatting
 
 ```sh
-npm run test:e2e:dev
+corepack pnpm lint
 ```
 
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+The lint command applies fixes to files; review the resulting changes before committing.

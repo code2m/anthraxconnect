@@ -1,116 +1,89 @@
-> **Anthrax Connect fork.** This repository is a whitelabeled fork of LibreDesk used for the
-> Anthrax Connect support desk. See [WHITELABEL.md](WHITELABEL.md) for the brand values, every
-> change made, and how to keep the fork in sync with upstream.
+# AnthraxConnect
 
-<a href="https://zerodha.tech"><img src="https://zerodha.tech/static/images/github-badge.svg" align="right" alt="Zerodha Tech Badge" /></a>
-
-<br>
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://s3.ap-south-1.amazonaws.com/libredesk.io/libredesk_white.png?v=2">
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://s3.ap-south-1.amazonaws.com/libredesk.io/libredesk_black.png?v=3">
-  <img
-    alt="LibreDesk"
-    src="https://s3.ap-south-1.amazonaws.com/libredesk.io/libredesk_white.png?v=4"
-    width="250">
-</picture>
-
-<br> Open source, self-hosted customer support software for email, live chat, and WhatsApp. Distributed as a single binary.
-
-![image](https://libredesk.io/hero-dark.png?v=1)
-
-
-Visit [libredesk.io](https://libredesk.io) for more info. Check out the [**live demo**](https://demo.libredesk.io/).
+Open-source, self-hosted customer support software for email, live chat, and WhatsApp.
+AnthraxConnect combines a Go backend with a Vue 3 interface and runs as a single application
+binary backed by PostgreSQL and Redis.
 
 ## Features
 
-### Inbox and channels
+- Shared inbox for email, live chat, and WhatsApp through the Meta Cloud API.
+- Teams, tags, custom statuses and attributes, snoozing, and conversation search.
+- Multilingual help center, AI assistant, and T-Rax agent copilot.
+- Automation rules, macros, automatic assignment, and SLA management.
+- Customer satisfaction surveys, analytics, and activity logs.
+- Role-based permissions, OpenID Connect sign-in, API access, and webhooks.
 
-- **Shared inbox:** Handle email, live chat, and WhatsApp conversations in one place.
-- **Live chat:** Add a real-time chat widget to your website.
-- **WhatsApp:** Connect a number through the Meta Cloud API.
-- **Inbox organization:** Use teams, tags, custom statuses, custom attributes, snoozing, and search.
+## Requirements
 
-### Help center and AI
+- Go: the version specified in [go.mod](go.mod).
+- Node.js: version 24 for parity with CI; minimum version is in [frontend/package.json](frontend/package.json).
+- pnpm: the version pinned in `frontend/package.json`, available through Corepack.
+- PostgreSQL 17 and Redis 7.
+- Docker Compose for the container setup below.
 
-- **Help center:** Publish a searchable, multilingual knowledge base.
-- **AI assistant:** Answer live chat questions using your knowledge base and hand conversations to an agent when needed.
-- **Agent copilot:** Draft replies, summarize conversations, and find answers without leaving the inbox.
+## Build and run with Docker
 
-### Workflow and reporting
+Run these commands from the repository root. Build the binary and embedded assets before
+building the image; the Dockerfile packages the compiled application.
 
-- **Automations:** Tag, assign, and route conversations using rules you define.
-- **Macros:** Send saved replies and apply conversation actions in one step.
-- **Auto assignment:** Distribute incoming conversations by agent capacity or your own criteria.
-- **SLA management:** Set response targets and get notified about conversations at risk of breaching them.
-- **CSAT and analytics:** Collect customer ratings and track response times, resolution rates, and agent activity.
-
-### Administration and integrations
-
-- **Permissions and SSO:** Create roles with per-action permissions and sign in through Google, Microsoft, or another OIDC provider.
-- **Activity logs:** Review actions performed by agents and admins.
-- **API and webhooks:** Connect LibreDesk to other systems and workflows.
-
-See [libredesk.io](https://libredesk.io) for the full feature set, or try the [live demo](https://demo.libredesk.io/).
-
-
-## Installation
-
-### Railway (1-click deploy)
-
-The fastest way to get a libredesk instance running. Railway provisions the app, Postgres, and Redis for you.
-
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/libredesk?referralCode=4gdm5b&utm_medium=integration&utm_source=template&utm_campaign=generic)
-
-__________________
-
-### Docker
-
-The latest image is available on DockerHub at [`libredesk/libredesk:latest`](https://hub.docker.com/r/libredesk/libredesk/tags?page=1&ordering=last_updated&name=latest)
-
-```shell
-# Download the compose file and sample config file in the current directory.
-curl -LO https://github.com/abhinavxd/libredesk/raw/main/docker-compose.yml
-curl -LO https://github.com/abhinavxd/libredesk/raw/main/config.sample.toml
-
-# Copy the config.sample.toml to config.toml and edit it as needed.
+```sh
+corepack enable
+make build
 cp config.sample.toml config.toml
-
-# Run the services in the background.
-docker compose up -d
-
-# Setting System user password.
-docker exec -it libredesk_app ./libredesk --set-system-user-password
+mkdir -p uploads
 ```
 
-Go to `http://localhost:9000` and login with username `System` and the password you set using the `--set-system-user-password` command.
+Edit `config.toml` before starting the services. Set `app.encryption_key` to a unique random
+32-character value and keep it stable. Configure database credentials consistently in the
+config and Compose environment. Set `LIBREDESK_SYSTEM_USER_PASSWORD` to a strong initial
+password in your shell environment.
 
-See [installation docs](https://docs.libredesk.io/getting-started/installation)
+```sh
+docker compose up -d --build
+```
 
-__________________
+The application installs or upgrades its database on startup. Visit `http://localhost:9000`
+and sign in as `System` with the initial password. Use HTTPS through a reverse proxy for
+public deployments; secure cookies are enabled by default. Configure the application root
+URL and email delivery for your installation.
 
-### Binary
-- Download the [latest release](https://github.com/abhinavxd/libredesk/releases) and extract the libredesk binary.
-- Edit config.toml as needed.
-- `./libredesk --install` to setup the Postgres DB.
-- Run `./libredesk --set-system-user-password` to set the password for the System user.
-- Run `./libredesk` and visit `http://localhost:9000` and login with email `System` and the password you set using the --set-system-user-password command.
+To set or reset the System password interactively:
 
-See [installation docs](https://docs.libredesk.io/getting-started/installation)
-__________________
+```sh
+docker compose exec app ./libredesk --set-system-user-password
+```
 
-## Developers
+## Development and testing
 
-- If you are interested in contributing, **please read [CONTRIBUTING.md](./CONTRIBUTING.md) first**.
-- For local development and setup, refer to the [developer setup](https://docs.libredesk.io/contributing/developer-setup).
-- For planned features and project direction, see [ROADMAP.md](./ROADMAP.md).
+The executable is named `libredesk`; environment variables, Go import paths, and integration
+identifiers retain their existing names for compatibility.
 
-The backend is written in Go and the frontend is Vue.js 3 with Shadcn UI.
+```sh
+make run-backend
+# In another terminal:
+make run-frontend-main
+```
 
+For local development, configure PostgreSQL and Redis in `config.toml` for the endpoints
+reachable from your shell. For local HTTP development, set `app.server.disable_secure_cookies = true`. Keep secure
+cookies enabled for public HTTPS installations.
 
+```sh
+make test-db
+make test
+make test-db-down
+```
 
-## Translators
-You can help translate libredesk into your language on [Crowdin](https://crowdin.com/project/libredesk).  
+Database tests skip when their test database is unavailable. Use an isolated test database;
+`LIBREDESK_TEST_DB_DSN` overrides the default test connection. See the [frontend guide](frontend/README.md)
+for frontend builds and end-to-end testing, and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for private vulnerability reporting and the deployment threat model.
+
+## License and acknowledgements
+
+AnthraxConnect is maintained by AnthraxConnect and is derived from
+[LibreDesk](https://github.com/abhinavxd/libredesk). It retains the
+[GNU Affero General Public License v3.0](LICENSE) and the original authors' notices.

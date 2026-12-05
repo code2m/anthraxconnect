@@ -1,27 +1,23 @@
-# Contributing to libredesk
+# Contributing to AnthraxConnect
 
-Thanks for your interest in contributing to libredesk.
+Open an issue in this repository for a bug or feature proposal. Discuss substantial changes
+before implementing them and keep each pull request focused on one concern.
 
-## Before you start
+## Development
 
-* New features need clear user demand or a demonstrated practical need. An idea sounding useful or being easy to generate with AI isn't enough reason to add it.
-* All contributions should align with the project's scope, goals, and technical direction.
-* Bug fixes and documentation improvements can go straight to a PR without prior discussion.
-* New features and larger changes should start with an issue before implementation.
-* Keep changes focused on a single concern wherever possible.
-* For translations, please contribute through [Crowdin](https://crowdin.com/project/libredesk) instead of opening PRs for translation changes.
+Follow the [setup instructions](README.md) and [frontend guide](frontend/README.md).
+Use the Go version in `go.mod` and the pnpm version pinned in `frontend/package.json`.
+Follow the existing code style and run `gofmt` on modified Go files.
 
 ## Pull requests
 
-Every feature adds code that needs ongoing maintenance and support. Avoiding feature bloat helps keep libredesk usable and maintainable as it grows.
+Describe the problem, resulting behavior, and relevant validation. Run the tests appropriate
+to the change; `make test` runs the Go and frontend unit suites. Database integration tests
+need a dedicated PostgreSQL instance, and Cypress needs a running application and test services.
+The CI workflow documents the complete end-to-end environment.
 
-Reviewing a PR can take more time than writing it. Maintainers need to understand the code and check its effects on existing behavior. Changes must follow existing conventions and account for their effects on performance, usability, and stability.
+For translations, submit focused changes to the files in `i18n/`, preserving translation keys
+and interpolation placeholders. Include the corresponding English string for new messages.
 
-A working implementation alone doesn't guarantee that a change belongs in libredesk. Whether a PR is accepted, and on what timeline, is ultimately up to the maintainers. Discussing larger changes first helps avoid spending time on work the project cannot accept.
-
-Before opening a pull request, please follow these guidelines:
-
-1. Open an issue before implementing a new feature or larger change. Explain the problem, who needs the change, and how you plan to implement it, including relevant technical details. The change may already be in progress or fall outside the project's direction.
-2. Keep PRs small and focused on a single concern. Smaller PRs are easier to review and test thoroughly. Bundling multiple features into one PR is strongly discouraged.
-
-Thanks for helping keep libredesk focused and maintainable.
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Contributions are distributed under the repository's [AGPL-3.0 license](LICENSE).

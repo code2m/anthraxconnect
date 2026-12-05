@@ -62,6 +62,12 @@ jobs:
         with:
           package_json_file: frontend/package.json
 
+      - name: Resolve registry owner
+        id: registry
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: echo "owner=${REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v5
         with:
@@ -70,5 +76,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
-          DOCKER_ORG: libredesk
-          GITHUB_ORG: ${{ github.repository_owner }}
+          DOCKER_ORG: ${{ vars.DOCKERHUB_NAMESPACE || secrets.DOCKERHUB_USERNAME }}
+          GITHUB_ORG: ${{ steps.registry.outputs.owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
