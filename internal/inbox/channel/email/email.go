@@ -162,7 +162,7 @@ func (e *Email) StartAliasVerification(alias, token string) error {
 	return e.Send(conversationmodels.OutboundMessage{
 		From:                   alias,
 		To:                     []string{cmp.Or(e.ReplyToAddress(), e.PrimaryAddress())},
-		Subject:                "libredesk alias verification",
+		Subject:                "Anthrax Connect alias verification",
 		ContentType:            conversationmodels.ContentTypeText,
 		Content:                "This message verifies the sending capability of a libredesk email alias.",
 		SourceID:               "alias-verification-" + token + "@" + domain,

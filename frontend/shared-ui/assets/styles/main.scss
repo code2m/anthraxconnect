@@ -158,22 +158,22 @@
   :root {
     --sidebar-background: 0 0% 99.2%;
     --sidebar-foreground: 0 0% 1%;
-    --sidebar-primary: 152 39% 30%;
+    --sidebar-primary: 0 80% 43%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 95%;
     --sidebar-accent-foreground: 0 0% 1%;
     --sidebar-border: 0 0% 91%;
-    --sidebar-ring: 151 41% 45%;
+    --sidebar-ring: 0 72% 48%;
   }
   .dark {
     --sidebar-background: 120 2.6% 7.6%;
     --sidebar-foreground: 150 6% 93%;
-    --sidebar-primary: 152 58% 54%;
+    --sidebar-primary: 0 72% 62%;
     --sidebar-primary-foreground: 120 2.6% 7.6%;
     --sidebar-accent: 150 3% 15%;
     --sidebar-accent-foreground: 150 6% 93%;
     --sidebar-border: 150 2% 16%;
-    --sidebar-ring: 152 45% 33%;
+    --sidebar-ring: 0 50% 36%;
   }
 
   :root {
@@ -200,7 +200,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 1%;
 
-    --primary: 152 39% 30%;
+    --primary: 0 80% 43%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
@@ -226,7 +226,7 @@
 
     --border: 0 0% 91%;
     --input: 0 0% 85%;
-    --ring: 151 41% 45%;
+    --ring: 0 72% 48%;
     --radius: 0.5rem;
     --private: 35 90% 94%;
     --canvas: 0 0% 82%;
@@ -243,7 +243,7 @@
     --popover: 120 2% 12%;
     --popover-foreground: 150 6% 93%;
 
-    --primary: 152 58% 54%;
+    --primary: 0 72% 62%;
     --primary-foreground: 120 2.6% 7.6%;
 
     --secondary: 150 3% 12%;
@@ -269,7 +269,7 @@
 
     --border: 150 2% 16%;
     --input: 150 2% 19%;
-    --ring: 152 45% 33%;
+    --ring: 0 50% 36%;
     --private: 30 35% 18%;
     --canvas: 120 3% 4%;
   }

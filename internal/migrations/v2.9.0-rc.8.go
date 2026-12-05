@@ -270,7 +270,7 @@ func V2_9_0_RC8(db *sqlx.DB, fs stuffbin.FileSystem, ko *koanf.Koanf) error {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>
 
 ', false, 'New reply from contact', 'New reply on conversation #{{ .Conversation.ReferenceNumber }}', true
@@ -301,7 +301,7 @@ func V2_9_0_RC8(db *sqlx.DB, fs stuffbin.FileSystem, ko *koanf.Koanf) error {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>
 
 ', false, 'New reply on participating conversation', 'New reply on conversation #{{ .Conversation.ReferenceNumber }}', true
@@ -332,7 +332,7 @@ func V2_9_0_RC8(db *sqlx.DB, fs stuffbin.FileSystem, ko *koanf.Koanf) error {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>
 
 ', false, 'Conversation reopened', 'Conversation #{{ .Conversation.ReferenceNumber }} reopened', true

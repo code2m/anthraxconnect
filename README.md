@@ -1,3 +1,7 @@
+> **Anthrax Connect fork.** This repository is a whitelabeled fork of LibreDesk used for the
+> Anthrax Connect support desk. See [WHITELABEL.md](WHITELABEL.md) for the brand values, every
+> change made, and how to keep the fork in sync with upstream.
+
 <a href="https://zerodha.tech"><img src="https://zerodha.tech/static/images/github-badge.svg" align="right" alt="Zerodha Tech Badge" /></a>
 
 <br>

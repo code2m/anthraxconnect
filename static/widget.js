@@ -335,7 +335,7 @@
             this.iframe.src = `${this.config.baseURL}/widget?inbox_id=${encodeURIComponent(this.config.inboxID)}&parent_origin=${encodeURIComponent(window.location.origin)}` +
                 (this.language ? `&lang=${encodeURIComponent(this.language)}` : '');
             this.iframeLanguage = this.language;
-            this.iframe.title = 'libredesk';
+            this.iframe.title = 'Anthrax Connect';
             this.iframe.style.cssText = `
                 position: fixed;
                 border: none;

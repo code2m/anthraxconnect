@@ -17,8 +17,8 @@ export const DEFAULT_OUTGOING_TEMPLATE_BODY = `<!doctype html>
   <div class="email-container" style="padding: 32px 16px;">
     <div class="email-card" style="max-width: 525px; margin: 0 auto; padding: 32px; background-color: #fff; border-radius: 5px; overflow-wrap: anywhere;">
       {{/* Optional logo. Replace the image URL and alt text, or remove this div. */}}
-      <div style="margin-bottom: 28px;">
-        <img src="https://libredesk.io/logo.png" alt="libredesk" width="150" style="display: block; width: 150px; max-width: 100%; height: auto; border: 0;">
+      <div style="margin-bottom: 28px; background-color: #C71616; border-radius: 5px; padding: 14px 18px; text-align: center;">
+        <img src="https://shopanthrax.com/media/logo/stores/1/anthrax-sportswear-white-logo.png" alt="Anthrax Connect" width="110" style="display: inline-block; width: 110px; max-width: 100%; height: auto; border: 0;">
       </div>
 
       {{/* Uses the recipient's first name when available, otherwise displays Hi. */}}
@@ -56,7 +56,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>`,
   'New reply from contact': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -77,7 +77,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>`,
   'New reply on participating conversation': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -98,7 +98,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>`,
   'Conversation reopened': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -119,7 +119,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <div>
     Best regards,<br>
-    Libredesk
+    Anthrax Connect
 </div>`,
   'SLA breach warning': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -138,7 +138,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <p>
   Best regards,<br>
-  Libredesk
+  Anthrax Connect
 </p>`,
   'SLA breached': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -157,7 +157,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <p>
   Best regards,<br>
-  Libredesk
+  Anthrax Connect
 </p>`,
   'Mentioned in conversation': `<p>Hi {{ .Recipient.FirstName }},</p>
 
@@ -173,7 +173,7 @@ export const BUILT_IN_TEMPLATE_BODIES = {
 
 <p>
 Best regards,<br>
-libredesk
+Anthrax Connect
 </p>`,
   'CSAT request': `<p style="margin: 0 0 4px; font-size: 15px; color: #374151; text-align: center; line-height: 1.5;">
   Your conversation <strong style="color: #111827;">#{{ .Conversation.ReferenceNumber }}</strong> has been resolved.

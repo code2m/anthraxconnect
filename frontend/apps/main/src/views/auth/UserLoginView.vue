@@ -8,8 +8,17 @@
     >
       <CardContent class="p-6 space-y-5">
         <div class="space-y-1 text-center">
-          <CardTitle class="ui-display-heading">
-            {{ appSettingsStore.public_config?.['app.site_name'] || 'libredesk' }}
+          <CardTitle class="ui-display-heading flex justify-center">
+            <img
+              src="/images/logo-black.png"
+              alt="Anthrax Connect"
+              class="h-12 w-auto dark:hidden"
+            />
+            <img
+              src="/images/logo-white.png"
+              alt="Anthrax Connect"
+              class="h-12 w-auto hidden dark:block"
+            />
           </CardTitle>
           <p class="text-sm text-muted-foreground">{{ t('auth.signIn') }}</p>
         </div>

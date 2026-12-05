@@ -34,7 +34,7 @@ describe('Login Component', () => {
     })
 
     it('should display login form', () => {
-        cy.contains('h3', 'libredesk').should('be.visible')
+        cy.get('h3 img').should('have.attr', 'alt', 'Anthrax Connect')
         cy.contains('p', 'Sign in to your account').should('be.visible')
         cy.get('#email').should('be.visible')
         cy.get('#password').should('be.visible')

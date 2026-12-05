@@ -6,14 +6,6 @@
 
     <template #help>
       <p>{{ $t('admin.template.help') }}</p>
-      <a
-        href="https://docs.libredesk.io/configuration/email-templates"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="link-style"
-      >
-        {{ $t('globals.terms.learnMore') }}
-      </a>
     </template>
   </AdminSplitLayout>
 </template>

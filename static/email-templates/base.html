@@ -140,7 +140,7 @@
                                 {{ if ne LogoURL "" }}
                                     <img src="{{ LogoURL }}" alt="{{ SiteName }}" height="24" style="display: block; height: 24px; width: auto; max-width: 100%; border: 0;">
                                 {{ else }}
-                                    <img src="{{ RootURL }}/images/logo.png" alt="{{ SiteName }}" height="24" style="display: block; height: 24px; width: auto; max-width: 100%; border: 0;">
+                                    <img src="{{ RootURL }}/images/logo-black.png" alt="{{ SiteName }}" height="24" style="display: block; height: 24px; width: auto; max-width: 100%; border: 0;">
                                 {{ end }}
                             </div>
                             <div class="content" style="overflow-wrap: anywhere; word-wrap: break-word;">
@@ -152,7 +152,7 @@
                     </tr>
                     <tr>
                         <td class="footer" align="center" style="padding-top: 16px; text-align: center; font-size: 12px; line-height: 18px; color: #71717a;">
-                            <span>Powered by <a href="https://libredesk.io/" target="_blank" style="color: #71717a; text-decoration: none;">libredesk</a></span>
+                            <span>{{ SiteName }}</span>
                         </td>
                     </tr>
                 </table>

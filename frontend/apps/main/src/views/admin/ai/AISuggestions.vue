@@ -61,14 +61,6 @@
 
     <template #help>
       <p>{{ t('admin.ai.faqLearning.help') }}</p>
-      <a
-        href="https://docs.libredesk.io/configuration/ai#learn-from-resolved-conversations"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="link-style"
-      >
-        {{ t('globals.terms.learnMore') }}
-      </a>
     </template>
   </AdminSplitLayout>
 </template>

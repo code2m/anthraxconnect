@@ -70,7 +70,7 @@ import (
 var (
 	ko          = koanf.New(".")
 	ctx         = context.Background()
-	appName     = "libredesk"
+	appName     = "anthrax-connect"
 	frontendDir = "frontend/dist/main"
 	widgetDir   = "frontend/dist/widget"
 

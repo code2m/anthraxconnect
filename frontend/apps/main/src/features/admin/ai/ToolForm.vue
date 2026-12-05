@@ -187,14 +187,6 @@
         <AlertDialogDescription as="div" class="space-y-3">
           <p>{{ t('admin.ai.tool.turnOffVerificationBody') }}</p>
           <p>{{ t('admin.ai.tool.turnOffVerificationEndpoint') }}</p>
-          <a
-            href="https://docs.libredesk.io/configuration/ai#writing-a-custom-tool"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-style"
-          >
-            {{ t('globals.terms.learnMore') }}
-          </a>
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
