@@ -17,7 +17,7 @@ services:
       - db
       - redis
     volumes:
-      - ./uploads:/anthraxconnect/uploads:rw 
+      - ./uploads:/anthraxconnect/uploads:rw
       - ./config.toml:/anthraxconnect/config.toml
     command: [sh, -c, "./anthraxconnect --install --idempotent-install --yes --config /anthraxconnect/config.toml && ./anthraxconnect --upgrade --yes --config /anthraxconnect/config.toml && ./anthraxconnect --config /anthraxconnect/config.toml"]
 
