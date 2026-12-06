@@ -1,0 +1,5 @@
+# The image only needs the compiled binary and the sample config; ignoring the rest
+# keeps the build context small for local builds and release images.
+*
+!anthraxconnect
+!config.sample.toml

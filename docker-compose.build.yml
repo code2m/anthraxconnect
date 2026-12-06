@@ -1,0 +1,8 @@
+# Builds the container image from the local source tree instead of pulling it.
+# Requires a Linux binary with embedded assets: run `make build-linux` first.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  app:
+    image: anthraxconnect:local
+    build: .

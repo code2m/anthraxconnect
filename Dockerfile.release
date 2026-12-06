@@ -1,0 +1,29 @@
+# Release image. GoReleaser places each target binary under <os>/<arch>/ in the
+# build context; buildx provides TARGETOS and TARGETARCH for the platform.
+#
+# Package installation runs on the build platform and the result is copied into
+# the runtime stage, so building for a foreign architecture needs no emulation.
+FROM --platform=$BUILDPLATFORM alpine:3.24 AS system-files
+
+RUN apk --no-cache add ca-certificates tzdata
+
+FROM alpine:3.24
+
+LABEL org.opencontainers.image.title="AnthraxConnect" \
+      org.opencontainers.image.vendor="AnthraxConnect" \
+      org.opencontainers.image.licenses="AGPL-3.0"
+
+ARG TARGETOS
+ARG TARGETARCH
+
+COPY --from=system-files /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=system-files /usr/share/zoneinfo /usr/share/zoneinfo
+
+WORKDIR /anthraxconnect
+
+COPY ${TARGETOS}/${TARGETARCH}/anthraxconnect .
+COPY config.sample.toml config.toml
+
+EXPOSE 9000
+
+CMD ["./anthraxconnect"]

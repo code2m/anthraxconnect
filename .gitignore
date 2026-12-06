@@ -1,0 +1,25 @@
+node_modules
+config.toml
+config.toml.*
+anthraxconnect.bin
+anthraxconnect
+anthraxconnect.exe
+uploads
+.env
+dist/
+.vscode/
+static/widget.min.js
+
+.playwright-mcp/
+
+# Private installation notes and database backups
+.private/
+WHITELABEL.private.md
+backups/
+*.dump
+.DS_Store
+coverage/
+*.log
+
+# Generated container image build context
+docker/
